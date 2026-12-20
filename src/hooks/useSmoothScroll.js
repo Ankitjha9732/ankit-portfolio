@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { registerLenis } from '../lib/scroll'
-import { gsap, ScrollTrigger } from '../animations/gsapSetup'
+import { gsap, ScrollTrigger } from '../lib/gsap'
 
 /**
  * Smooth scrolling with Lenis, synced with GSAP ScrollTrigger.

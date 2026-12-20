@@ -18,10 +18,10 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Empty placeholder pages for Home, Work, CaseStudy, About, Contact
 
 ## Phase 2 — Transitions
-- [ ] `TransitionManager` with GSAP exit/enter animations
-- [ ] Lenis reset and ScrollTrigger refresh on route change
-- [ ] Reduced-motion path (simple fade)
-- [ ] Loader on first visit only
+- [x] `TransitionManager` with GSAP exit/enter animations
+- [x] Lenis reset and ScrollTrigger refresh on route change
+- [x] Reduced-motion path (simple fade)
+- [x] Loader on first visit only
 
 ## Phase 3 — Hero
 - [ ] Parallax layered "desk objects" (mouse tilt via `gsap.quickTo`)

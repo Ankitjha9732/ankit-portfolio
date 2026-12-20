@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
 import SkipLink from './SkipLink'
+import Loader from './Loader'
 import Nav from './Nav'
 import Footer from './Footer'
 
@@ -11,6 +12,7 @@ export default function Layout({ children }) {
 
   return (
     <div className="relative flex min-h-screen flex-col bg-bg text-text">
+      <Loader />
       <SkipLink />
       <Suspense fallback={null}>
         <CustomCursor />

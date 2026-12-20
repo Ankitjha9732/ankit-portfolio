@@ -1,49 +1,60 @@
 import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
+import { gsap } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useResponsive'
 import { signalSystemReady } from '../../lib/systemStart'
 
-const PHRASES = ['INITIALIZING…', 'LOADING EXPERIENCE…', 'SYSTEM READY']
+const VISIT_KEY = 'portfolio_visited'
 
-const T_FADE_IN = 0.4
-const T_FILL = 1.4
-const T_HOLD = 0.4
-const T_FADE_OUT = 0.4
+function hasVisitedThisSession() {
+  try {
+    return sessionStorage.getItem(VISIT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markVisited() {
+  try {
+    sessionStorage.setItem(VISIT_KEY, '1')
+  } catch {
+    // Ignore storage errors in restricted environments
+  }
+}
 
 /**
- * Initial-page loading overlay. Mounts once at app start, plays a fast
- * "system initialization" sequence so every status phrase stays readable
- * (~2.6s), then fades out and unmounts. Signals "system ready" the
- * moment it begins fading so the Hero intro hands off seamlessly. Reduced
- * motion is respected: the progress bar is not animated, but the overlay is
- * still shown statically so the text remains visible before it fades.
+ * First-visit-only intro loader.
+ * On repeat navigations or reloads within the same session, skips immediately
+ * and signals system ready so the Hero timeline can start without delay.
  */
 export default function Loader() {
   const reduced = useReducedMotion()
   const overlayRef = useRef(null)
-  const [gone, setGone] = useState(false)
+  const [gone, setGone] = useState(() => hasVisitedThisSession())
 
   useEffect(() => {
+    if (gone) {
+      signalSystemReady()
+      return
+    }
+
     const el = overlayRef.current
     if (!el) return
 
+    markVisited()
+
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
-      const statusEl = q('[data-loader-status]')[0]
-      const pctEl = q('[data-loader-pct]')[0]
       const fill = q('[data-loader-fill]')[0]
+      const pctEl = q('[data-loader-pct]')[0]
 
-      // Static variant for reduced-motion: nothing animates, the fill sits at
-      // 100% so the status text is simply readable before a calm fade.
       if (reduced) {
         if (fill) fill.style.transform = 'scaleX(1)'
         if (pctEl) pctEl.textContent = '100%'
-        if (statusEl) statusEl.textContent = PHRASES[2]
         gsap.to(el, {
           opacity: 0,
-          delay: 1.6,
-          duration: T_FADE_OUT,
-          ease: 'power2.inOut',
+          delay: 0.4,
+          duration: 0.25,
+          ease: 'none',
           onStart: signalSystemReady,
           onComplete: () => setGone(true),
         })
@@ -53,27 +64,22 @@ export default function Loader() {
       const tl = gsap.timeline()
       tl.fromTo(
         q('[data-loader-inner]'),
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: T_FADE_IN, ease: 'power2.out' }
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' },
       )
         .to(fill, {
           scaleX: 1,
-          duration: T_FILL,
+          duration: 0.9,
           ease: 'power2.inOut',
           onUpdate() {
-            const p = Math.round(this.progress() * 100)
-            if (pctEl) pctEl.textContent = `${p}%`
-            if (statusEl) {
-              statusEl.textContent =
-                p < 25 ? PHRASES[0] : p < 65 ? PHRASES[1] : PHRASES[2]
+            if (pctEl) {
+              pctEl.textContent = `${Math.round(this.progress() * 100)}%`
             }
           },
         })
-        // longer hold so "SYSTEM READY" is readable before the fade
-        .to({}, { duration: T_HOLD })
         .to(el, {
           opacity: 0,
-          duration: T_FADE_OUT,
+          duration: 0.35,
           ease: 'power2.inOut',
           onStart: signalSystemReady,
           onComplete: () => setGone(true),
@@ -81,22 +87,32 @@ export default function Loader() {
     }, el)
 
     return () => ctx.revert()
-  }, [reduced])
+  }, [gone, reduced])
 
   if (gone) return null
 
   return (
-    <div className="loader-overlay" ref={overlayRef} role="status" aria-label="Loading">
-      <div data-loader-inner className="loader-inner">
-        <p className="loader-kicker">Ankit Jha</p>
-        <p className="loader-sub">Digital Developer — Portfolio</p>
-        <p data-loader-status className="loader-status">
-          {PHRASES[0]}
+    <div
+      ref={overlayRef}
+      role="status"
+      aria-label="Loading portfolio"
+      className="fixed inset-0 z-[95] flex items-center justify-center bg-bg px-6"
+    >
+      <div data-loader-inner className="w-full max-w-[240px] text-center">
+        <p className="font-display text-lg font-bold tracking-tight text-text">
+          Ankit Jha<span className="text-accent">.</span>
         </p>
-        <div className="loader-bar">
-          <div data-loader-fill className="loader-bar-fill" />
+        <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted">
+          Portfolio
+        </p>
+        <div className="mt-5 h-[2px] w-full overflow-hidden rounded-full bg-border">
+          <div
+            data-loader-fill
+            style={{ transform: 'scaleX(0)', transformOrigin: '0 50%' }}
+            className="h-full w-full bg-accent"
+          />
         </div>
-        <p data-loader-pct className="loader-pct">
+        <p data-loader-pct className="mt-2 font-mono text-xs text-muted">
           0%
         </p>
       </div>

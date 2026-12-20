@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { getProjectBySlug } from '../data/projects'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import Overview from '../features/case-study/Overview'
 import Flows from '../features/case-study/Flows'
 import Decisions from '../features/case-study/Decisions'
@@ -9,6 +10,14 @@ import NextProject from '../features/case-study/NextProject'
 export default function CaseStudy() {
   const { slug } = useParams()
   const project = getProjectBySlug(slug)
+
+  useDocumentMeta({
+    title: project ? `${project.title} — Ankit Jha` : 'Project Not Found — Ankit Jha',
+    description: project
+      ? project.summary
+      : 'The requested project case study could not be found.',
+    path: `/work/${slug}`,
+  })
 
   if (!project) {
     return (

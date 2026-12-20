@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/work</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/work/repoready</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/work/kashied</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/work/syllabus-tracker</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/work/restroorder</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/about</loc>
+  </url>
+  <url>
+    <loc>https://ankit-portfolio-puce.vercel.app/contact</loc>
+  </url>
+</urlset>

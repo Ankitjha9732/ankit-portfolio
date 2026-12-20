@@ -1,7 +1,14 @@
 import { alsoBuiltProjects, featuredProjects } from '../data/projects'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import WorkList from '../features/work/WorkList'
 
 export default function Work() {
+  useDocumentMeta({
+    title: 'Work — Ankit Jha',
+    description:
+      'Selected projects including RepoReady, KashiED, Syllabus Tracker, and RestroOrder.',
+    path: '/work',
+  })
   return (
     <section aria-labelledby="work-heading" className="container-port py-16 md:py-24">
       <header className="mb-12 max-w-2xl">

@@ -1,8 +1,15 @@
 import { FiDownload, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import { profile } from '../data/profile'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import ContactForm from '../features/contact/ContactForm'
 
 export default function Contact() {
+  useDocumentMeta({
+    title: 'Contact — Ankit Jha',
+    description:
+      'Get in touch with Ankit Jha for full-stack and frontend developer roles.',
+    path: '/contact',
+  })
   return (
     <section aria-labelledby="contact-heading" className="container-port py-16 md:py-24">
       <div className="grid gap-12 lg:grid-cols-12">

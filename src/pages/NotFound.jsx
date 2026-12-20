@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
 export default function NotFound() {
+  useDocumentMeta({
+    title: '404 — Page Not Found — Ankit Jha',
+    description: 'The requested page could not be found.',
+    path: '/404',
+  })
   return (
     <section className="container-port flex min-h-[60vh] flex-col items-start justify-center py-20">
       <p className="kicker">404</p>

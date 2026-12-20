@@ -45,9 +45,9 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Focus trap, arrow-key navigation, `Esc` to close, announced to screen readers
 
 ## Phase 7 — Polish
-- [ ] Accessibility pass (keyboard, focus order, contrast, reduced motion)
-- [ ] Performance pass (bundle analysis, image sizes, lazy loading, Lighthouse mobile 90+)
-- [ ] SEO: title/description per route, OG image, favicon, `sitemap`/`robots`
+- [x] Accessibility pass (keyboard, focus order, contrast, reduced motion)
+- [x] Performance pass (bundle analysis, image sizes, lazy loading, Lighthouse mobile 90+)
+- [x] SEO: title/description per route, OG image, favicon, `sitemap`/`robots`
 - [ ] Cross-browser check (Chrome, Safari, Firefox) and real phone check
-- [ ] Update README (features, stack, structure, screenshots, roadmap)
+- [x] Update README (features, stack, structure, screenshots, roadmap)
 - [ ] Open PR `redesign-v2` → `main` and review the Vercel preview URL before merging

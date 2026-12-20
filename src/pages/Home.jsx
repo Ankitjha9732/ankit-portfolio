@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { gsap, MOTION_EASE } from '../lib/gsap'
 import { onSystemReady } from '../lib/systemStart'
 import { useGraphicQuality, useReducedMotion } from '../hooks/useResponsive'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import ErrorBoundary from '../components/layout/ErrorBoundary'
 import Magnetic from '../components/shared/Magnetic'
 import HeroLayers from '../features/hero/HeroLayers'
@@ -22,6 +23,12 @@ function hasWebGL() {
 }
 
 export default function Home() {
+  useDocumentMeta({
+    title: 'Ankit Jha — Frontend & Full-Stack Developer',
+    description:
+      'I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.',
+    path: '/',
+  })
   const heroRef = useRef(null)
   const quality = useGraphicQuality()
   const reduced = useReducedMotion()

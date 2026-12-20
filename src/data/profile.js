@@ -1,40 +1,14 @@
-// Personal info & links — preserved from the original portfolio.
-
 export const profile = {
   name: 'Ankit Jha',
-  firstName: 'Ankit',
-  lastName: 'Jha',
-  title: 'Full Stack Developer',
-  roles: ['FRONTEND DEVELOPER', 'FULL STACK DEVELOPER', 'B.TECH CSE (AI & ML)'],
-  email: 'ankitjhaworks@gmail.com',
-  location: 'India',
-  bio: 'Full Stack Developer passionate about building fast, responsive, and scalable web applications with clean code and modern technologies.',
-  resumePath: "/Ankit's Resume.pdf",
-  resumeName: 'Ankit_Jha_Resume.pdf',
-  portrait: '/PROFF.PHOTO.png',
+  title: 'Frontend Developer · React.js · MERN Stack',
+  location: 'Delhi, India',
+  status: 'Open to full-stack roles',
+  positioning:
+    'I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.',
+  about:
+    'Final-year B.Tech student in Computer Science Engineering (AI and ML), with a diploma in Computer Science Engineering. I focus on full-stack web development with the MERN stack: responsive React interfaces, REST APIs with Node and Express, and MongoDB data operations. Foundation in operating systems, computer networks, DBMS and OOP; programming in JavaScript, Java and Python. Currently a web development intern, looking for a full-stack developer opportunity where I can contribute to collaborative product development.',
+  email: 'ankitjha87889@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/ankitjhaa/',
+  github: 'https://github.com/Ankitjha9732',
+  resumeUrl: '/resume.pdf', // TODO: add public/resume.pdf
 }
-
-export const socialLinks = [
-  { label: 'GitHub', url: 'https://github.com/Ankitjha9732', icon: 'github' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ankitjhaa/', icon: 'linkedin' },
-  { label: 'Twitter', url: 'https://x.com/Ankitjh07', icon: 'twitter' },
-  { label: 'Instagram', url: 'https://www.instagram.com/_aka.nkit/', icon: 'instagram' },
-  { label: 'Email', url: 'mailto:ankitjhaworks@gmail.com', icon: 'email' },
-]
-
-export const contactRows = [
-  { label: 'EMAIL', value: 'ankitjhaworks@gmail.com', icon: 'email' },
-  { label: 'LINKEDIN', value: 'linkedin.com/in/ankitjhaa', icon: 'linkedin' },
-  { label: 'GITHUB', value: 'github.com/ankitjha', icon: 'github' },
-  { label: 'TWITTER / X', value: 'x.com/Ankitjh07', icon: 'twitter' },
-  { label: 'LOCATION', value: 'India', icon: 'location' },
-  { label: 'STATUS', value: 'Available for Opportunities' },
-  { label: 'RESPONSE', value: 'Within 24 Hours' },
-]
-
-export const opportunities = [
-  'Frontend Development',
-  'Full Stack Projects',
-  'Open Source Collaboration',
-  'Freelance Opportunities',
-]

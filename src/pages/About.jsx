@@ -1,11 +1,13 @@
+import Story from '../features/about/Story'
+import SkillsCluster from '../features/about/SkillsCluster'
+import Timeline from '../features/about/Timeline'
+
 export default function About() {
   return (
-    <section className="container-port py-20">
-      <p className="kicker">About</p>
-      <h1 className="mt-4 font-display text-4xl font-bold text-text">About Ankit Jha</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        Story, grouped skills, education, and journey timeline will be implemented in Phase 5.
-      </p>
-    </section>
+    <div className="container-port py-16 md:py-24">
+      <Story />
+      <SkillsCluster />
+      <Timeline />
+    </div>
   )
 }

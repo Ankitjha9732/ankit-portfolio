@@ -1,80 +1,51 @@
-// Skills data — preserved from the original portfolio (categories + proficiency).
-
-export const skillCategories = [
+export const skillGroups = [
   {
-    category: 'Frontend',
-    subtitle: 'Building modern user interfaces',
-    skills: ['React', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'SCSS'],
-    progress: [
-      { label: 'React', level: 70 },
-      { label: 'JavaScript', level: 80 },
-      { label: 'SCSS', level: 70 },
+    group: 'Languages',
+    items: ['JavaScript', 'Java', 'Python', 'SQL'],
+  },
+  {
+    group: 'Frontend',
+    items: [
+      'React.js',
+      'HTML',
+      'CSS',
+      'SCSS',
+      'Tailwind CSS',
+      'Framer Motion',
+      'GSAP',
+      'Three.js (react-three-fiber)',
     ],
   },
   {
-    category: 'Backend',
-    subtitle: 'Building scalable APIs',
-    skills: ['Node.js', 'Express', 'MongoDB'],
-    progress: [
-      { label: 'Node.js', level: 25 },
-      { label: 'Express', level: 20 },
-      { label: 'MongoDB', level: 15 },
+    group: 'Backend',
+    items: [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'REST APIs',
+      'JWT',
+      'Socket.IO',
     ],
   },
   {
-    category: 'Tools',
-    subtitle: 'Streamlining development workflows',
-    skills: ['Git', 'VS Code', 'Vite'],
-    progress: [
-      { label: 'Git', level: 85 },
-      { label: 'VS Code', level: 90 },
-      { label: 'Vite', level: 30 },
-    ],
+    group: 'Tools',
+    items: ['Git', 'GitHub', 'React Router', 'Axios', 'Vite'],
   },
   {
-    category: 'Learning',
-    subtitle: 'Expanding my skill set',
-    skills: ['Three.js', 'GSAP', 'Python'],
-    progress: [
-      { label: 'Three.js', level: 40 },
-      { label: 'GSAP', level: 40 },
-      { label: 'Python', level: 80 },
+    group: 'Coursework',
+    items: [
+      'Operating Systems',
+      'Computer Networks',
+      'DBMS',
+      'Object-Oriented Programming',
     ],
   },
 ]
 
-// Flat technology list used by the 3D skills ecosystem scene.
-export const ecosystemTech = [
-  'JavaScript',
-  'React',
-  'Node.js',
-  'MongoDB',
-  'HTML5',
-  'CSS3',
-  'Tailwind CSS',
-  'Express',
-  'Git',
-  'Vite',
-  'Three.js',
-  'GSAP',
+export const certifications = [
+  'IT Essentials',
+  'Website Development',
+  'PHP and MySQL Training',
+  'Claude Code in Action',
 ]
-
-// Core labels used for the ecosystem hub.
-export const coreTech = ['JavaScript', 'React', 'Node.js']
-
-/**
- * Graph of every real technology from the source categories, each carrying
- * its category, proficiency level (when declared) and whether it is a
- * "currently learning" skill. Keeps the learning distinction explicit.
- */
-export const techNodes = skillCategories.flatMap((group) =>
-  group.skills.map((tech) => {
-    const progress = group.progress.find((p) => p.label === tech)
-    return {
-      tech,
-      category: group.category,
-      level: progress ? progress.level : null,
-      learning: group.category === 'Learning',
-    }
-  })
-)

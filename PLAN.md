@@ -36,9 +36,9 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Next/previous project navigation at the end of each case study
 
 ## Phase 5 — About and Contact
-- [ ] About: story, skills (grouped), education, journey timeline (merge old sections)
-- [ ] Contact: EmailJS form with validation and success/error states, `mailto:` fallback, LinkedIn
-- [ ] Resume download button (`public/resume.pdf`, I will provide the file)
+- [x] About: story, skills (grouped), education, journey timeline (merge old sections)
+- [x] Contact: EmailJS form with validation and success/error states, `mailto:` fallback, LinkedIn
+- [x] Resume download button (`public/resume.pdf`, I will provide the file)
 
 ## Phase 6 — Command palette
 - [ ] `K` / `Ctrl+K` + visible button; search pages, projects, actions

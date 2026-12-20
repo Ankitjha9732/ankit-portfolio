@@ -4,9 +4,9 @@ import gsap from 'gsap'
 /**
  * Custom cursor system:
  * - Small dot that follows the pointer exactly.
- * - A trailing ring that interpolates with a slight delay.
- * - Expands / changes state over interactive elements (links, buttons, [data-cursor]).
- * Only active on fine pointers (desktop). Disabled entirely on touch + reduced motion.
+ * - Trailing ring that interpolates with a slight delay.
+ * - Expands over interactive elements.
+ * - Disabled on touch / reduced motion, and restores native cursor on keyboard Tab.
  */
 export default function CustomCursor() {
   const dotRef = useRef(null)
@@ -24,7 +24,6 @@ export default function CustomCursor() {
 
     gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 })
 
-    const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
     let shown = false
 
     const scaleDot = gsap.quickTo(dot, 'scale', { duration: 0.2, ease: 'power2.out' })
@@ -33,8 +32,7 @@ export default function CustomCursor() {
     const ringY = gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3.out' })
 
     const onMove = (e) => {
-      pos.x = e.clientX
-      pos.y = e.clientY
+      document.documentElement.classList.add('has-custom-cursor')
       gsap.set(dot, { x: e.clientX, y: e.clientY, opacity: 1 })
       ringX(e.clientX)
       ringY(e.clientY)
@@ -44,16 +42,24 @@ export default function CustomCursor() {
       }
     }
 
+    const onKeyDown = (e) => {
+      if (e.key === 'Tab') {
+        document.documentElement.classList.remove('has-custom-cursor')
+        gsap.to([dot, ring], { opacity: 0, duration: 0.15 })
+        shown = false
+      }
+    }
+
     const onOver = (e) => {
-      const t = e.target.closest('a, button, [data-cursor], .magnetic, input, textarea, select, [role="button"]')
-      if (t) {
+      const target = e.target.closest('a, button, [data-cursor], .magnetic, input, textarea, select, [role="button"]')
+      if (target) {
         scaleDot(0.4)
         scaleRing(1.8)
-        gsap.to(ring, { backgroundColor: 'rgba(139,92,246,0.12)', borderColor: 'rgba(139,92,246,0.6)', duration: 0.3 })
+        ring.style.borderColor = 'var(--accent)'
       } else {
         scaleDot(1)
         scaleRing(1)
-        gsap.to(ring, { backgroundColor: 'rgba(139,92,246,0)', borderColor: 'rgba(139,92,246,0.4)', duration: 0.3 })
+        ring.style.borderColor = 'rgba(var(--accent-rgb), 0.45)'
       }
     }
 
@@ -68,6 +74,7 @@ export default function CustomCursor() {
     }
 
     window.addEventListener('mousemove', onMove, { passive: true })
+    window.addEventListener('keydown', onKeyDown)
     window.addEventListener('mouseover', onOver, { passive: true })
     window.addEventListener('mousedown', onDown)
     window.addEventListener('mouseup', onUp)
@@ -75,7 +82,9 @@ export default function CustomCursor() {
     document.documentElement.addEventListener('mouseenter', onEnterDoc)
 
     return () => {
+      document.documentElement.classList.remove('has-custom-cursor')
       window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('mouseover', onOver)
       window.removeEventListener('mousedown', onDown)
       window.removeEventListener('mouseup', onUp)
@@ -86,17 +95,17 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Hide native cursor on fine pointers only */}
-      <style>{`@media (hover:hover) and (pointer:fine) { * { cursor: none !important; } }`}</style>
+      <style>{`@media (hover:hover) and (pointer:fine) { .has-custom-cursor * { cursor: none !important; } }`}</style>
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-[#8B5CF6] shadow-[0_0_12px_rgba(139,92,246,0.9)]"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-accent"
       />
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full border border-[#8B5CF6]/40"
+        style={{ borderColor: 'rgba(var(--accent-rgb), 0.45)' }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full border"
       />
     </>
   )

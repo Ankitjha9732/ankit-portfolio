@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -7,17 +7,28 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/favicon-64.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050505" />
-    <meta name="description" content="Ankit Jha — Full Stack Developer specializing in React, Three.js, and modern web experiences." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=SUSE+Mono:wght@400&display=swap" />
-    <title>Ankit Jha — Digital Developer</title>
-    <style>
-      html, body { background-color: #050505; }
-      #root { min-height: 100vh; }
-    </style>
+    <meta name="theme-color" content="#0E0E10" />
+    <meta
+      name="description"
+      content="Ankit Jha — Frontend & Full-Stack MERN Developer. I build responsive, motion-rich web apps and ship them full-stack."
+    />
+    <title>Ankit Jha — Frontend &amp; Full-Stack Developer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,19 +1,29 @@
-import Hero from '../components/sections/Hero'
-import About from '../components/sections/About'
-import Skills from '../components/sections/Skills'
-import Projects from '../components/sections/Projects'
-import Journey from '../components/sections/Journey'
-import Contact from '../components/sections/Contact'
+import { Link } from 'react-router-dom'
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Journey />
-      <Contact />
-    </main>
+    <section className="container-port py-20">
+      <p className="kicker">Phase 1 · Foundation</p>
+      <h1 className="mt-4 font-display text-4xl font-bold text-text md:text-6xl">
+        Ankit Jha
+      </h1>
+      <p className="mt-4 max-w-xl text-muted">
+        I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-4">
+        <Link
+          to="/work"
+          className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface"
+        >
+          View work
+        </Link>
+        <Link
+          to="/contact"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text"
+        >
+          Get in touch
+        </Link>
+      </div>
+    </section>
   )
 }

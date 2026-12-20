@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
-import ProgressNav from './ProgressNav'
+import SkipLink from './SkipLink'
+import Nav from './Nav'
+import Footer from './Footer'
 
 const CustomCursor = lazy(() => import('../shared/CustomCursor'))
 
@@ -8,12 +10,16 @@ export default function Layout({ children }) {
   useSmoothScroll()
 
   return (
-    <div className="relative min-h-screen bg-base text-ink">
+    <div className="relative flex min-h-screen flex-col bg-bg text-text">
+      <SkipLink />
       <Suspense fallback={null}>
         <CustomCursor />
       </Suspense>
-      <ProgressNav />
-      <main>{children}</main>
+      <Nav />
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-16 outline-none">
+        {children}
+      </main>
+      <Footer />
     </div>
   )
 }

@@ -1,11 +1,18 @@
 # Logs
 logs
 *.log
+*-log*.txt
+dev-err.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
 
 node_modules
 dist

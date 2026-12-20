@@ -6,7 +6,7 @@ A design-first personal portfolio built with **React**, **Three.js**, and **GSAP
 
 ## ✨ Features
 
-- **3D interactive scenes** built with React Three Fiber (One, Three.js) — hero, projects, and about sections
+- **3D interactive scenes** built with React Three Fiber (R3F, Three.js) — hero, projects, and about sections
 - **GSAP scroll animations** with Lenis smooth scrolling
 - **Custom micro-interactions** — magnetic buttons, custom cursor, and a progress navigation
 - **Complete section set** — Hero, About, Skills, Projects, Education, Journey, Contact

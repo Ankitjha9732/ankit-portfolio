@@ -1,28 +1,141 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { gsap, MOTION_EASE } from '../lib/gsap'
+import { onSystemReady } from '../lib/systemStart'
+import { useGraphicQuality, useReducedMotion } from '../hooks/useResponsive'
+import ErrorBoundary from '../components/layout/ErrorBoundary'
+import Magnetic from '../components/shared/Magnetic'
+import HeroLayers from '../features/hero/HeroLayers'
+import HeroFallback from '../features/hero/HeroFallback'
+
+const HeroScene = lazy(() => import('../features/hero/HeroScene'))
+
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
 
 export default function Home() {
+  const heroRef = useRef(null)
+  const quality = useGraphicQuality()
+  const reduced = useReducedMotion()
+  const [webglReady] = useState(() => hasWebGL())
+
+  const show3D = quality === 'high' && !reduced && webglReady
+
+  useEffect(() => {
+    const el = heroRef.current
+    if (!el || reduced) return
+
+    let ctx
+    const unsubscribe = onSystemReady(() => {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          el.querySelectorAll('[data-hero-reveal]'),
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: MOTION_EASE.out,
+            clearProps: 'transform,opacity',
+          },
+        )
+      }, el)
+    })
+
+    return () => {
+      unsubscribe()
+      if (ctx) ctx.revert()
+    }
+  }, [reduced])
+
   return (
-    <section className="container-port py-20">
-      <p className="kicker">Phase 1 · Foundation</p>
-      <h1 className="mt-4 font-display text-4xl font-bold text-text md:text-6xl">
-        Ankit Jha
-      </h1>
-      <p className="mt-4 max-w-xl text-muted">
-        I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Link
-          to="/work"
-          className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface"
-        >
-          View work
-        </Link>
-        <Link
-          to="/contact"
-          className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text"
-        >
-          Get in touch
-        </Link>
+    <section
+      ref={heroRef}
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-16 md:py-24"
+    >
+      <HeroLayers containerRef={heroRef} />
+
+      <div className="container-port relative z-10 grid items-center gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <div
+            data-hero-reveal
+            className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-3.5 py-1.5 shadow-sm"
+          >
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <span className="font-mono text-xs text-text">Open to full-stack roles</span>
+          </div>
+
+          <h1
+            id="hero-heading"
+            data-hero-reveal
+            className="mt-6 font-display font-bold leading-[0.95] tracking-tight text-text"
+            style={{ fontSize: 'var(--text-hero)' }}
+          >
+            Ankit Jha
+          </h1>
+
+          <p
+            data-hero-reveal
+            className="mt-4 font-mono text-xs uppercase tracking-wider text-accent sm:text-sm"
+          >
+            Frontend Developer · React.js · MERN Stack
+          </p>
+
+          <p
+            data-hero-reveal
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+          >
+            I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.
+          </p>
+
+          <div data-hero-reveal className="mt-8 flex flex-wrap items-center gap-3.5">
+            <Magnetic strength={0.25}>
+              <Link
+                to="/work"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+              >
+                View work
+              </Link>
+            </Magnetic>
+
+            <Magnetic strength={0.2}>
+              <a
+                href="/resume.pdf"
+                download="Ankit_Jha_Resume.pdf"
+                className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+              >
+                Download resume
+              </a>
+            </Magnetic>
+
+            <a
+              href="mailto:ankitjha87889@gmail.com"
+              className="inline-flex min-h-[44px] items-center px-3 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
+            >
+              Email
+            </a>
+          </div>
+        </div>
+
+        <div data-hero-reveal className="flex justify-center lg:col-span-5 lg:justify-end">
+          {show3D ? (
+            <ErrorBoundary>
+              <Suspense fallback={<HeroFallback />}>
+                <HeroScene />
+              </Suspense>
+            </ErrorBoundary>
+          ) : (
+            <HeroFallback />
+          )}
+        </div>
       </div>
     </section>
   )

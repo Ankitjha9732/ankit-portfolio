@@ -24,10 +24,10 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Loader on first visit only
 
 ## Phase 3 — Hero
-- [ ] Parallax layered "desk objects" (mouse tilt via `gsap.quickTo`)
-- [ ] Single lazy R3F object responding to cursor; static fallback for mobile / reduced motion
-- [ ] Intro copy, status line "Open to full-stack roles", CTAs (View work, Download resume, Email)
-- [ ] Touch behavior on mobile (gentle auto-float instead of mouse parallax)
+- [x] Parallax layered "desk objects" (mouse tilt via `gsap.quickTo`)
+- [x] Single lazy R3F object responding to cursor; static fallback for mobile / reduced motion
+- [x] Intro copy, status line "Open to full-stack roles", CTAs (View work, Download resume, Email)
+- [x] Touch behavior on mobile (gentle auto-float instead of mouse parallax)
 
 ## Phase 4 — Work
 - [ ] Work list with hover preview that follows the cursor (disabled on touch)

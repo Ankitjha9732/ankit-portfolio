@@ -41,8 +41,8 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Resume download button (`public/resume.pdf`, I will provide the file)
 
 ## Phase 6 — Command palette
-- [ ] `K` / `Ctrl+K` + visible button; search pages, projects, actions
-- [ ] Focus trap, arrow-key navigation, `Esc` to close, announced to screen readers
+- [x] `K` / `Ctrl+K` + visible button; search pages, projects, actions
+- [x] Focus trap, arrow-key navigation, `Esc` to close, announced to screen readers
 
 ## Phase 7 — Polish
 - [ ] Accessibility pass (keyboard, focus order, contrast, reduced motion)

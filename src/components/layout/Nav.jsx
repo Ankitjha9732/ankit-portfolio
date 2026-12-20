@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { FiCommand, FiMenu, FiX } from 'react-icons/fi'
 import ThemeToggle from '../shared/ThemeToggle'
+import { usePalette } from '../../hooks/usePalette'
 
 const NAV_LINKS = [
   { to: '/work', label: 'Work' },
@@ -14,6 +15,7 @@ export default function Nav() {
   const [openPath, setOpenPath] = useState(null)
   const lastScrollY = useRef(0)
   const { pathname } = useLocation()
+  const { isOpen, openPalette } = usePalette()
   const mobileOpen = openPath === pathname
 
   useEffect(() => {
@@ -66,8 +68,10 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={openPalette}
+            aria-expanded={isOpen}
             aria-label="Open command palette"
-            title="Command palette (Ctrl+K)"
+            title="Command palette (K or Ctrl+K)"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-3 font-mono text-xs text-muted transition-colors duration-fast hover:border-accent hover:text-text"
           >
             <FiCommand className="h-3.5 w-3.5" aria-hidden="true" />

@@ -30,10 +30,10 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 - [x] Touch behavior on mobile (gentle auto-float instead of mouse parallax)
 
 ## Phase 4 — Work
-- [ ] Work list with hover preview that follows the cursor (disabled on touch)
-- [ ] Case-study template (see `ARCHITECTURE.md`)
-- [ ] Project order: RepoReady → KashiED → Syllabus Tracker → RestroOrder (as "Also built")
-- [ ] Next/previous project navigation at the end of each case study
+- [x] Work list with hover preview that follows the cursor (disabled on touch)
+- [x] Case-study template (see `ARCHITECTURE.md`)
+- [x] Project order: RepoReady → KashiED → Syllabus Tracker → RestroOrder (as "Also built")
+- [x] Next/previous project navigation at the end of each case study
 
 ## Phase 5 — About and Contact
 - [ ] About: story, skills (grouped), education, journey timeline (merge old sections)

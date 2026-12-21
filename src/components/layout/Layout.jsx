@@ -18,7 +18,7 @@ export default function Layout({ children }) {
         <CustomCursor />
       </Suspense>
       <Nav />
-      <main id="main-content" tabIndex={-1} className="flex-1 pt-16 outline-none">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       <Footer />

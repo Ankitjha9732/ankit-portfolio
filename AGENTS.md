@@ -31,8 +31,7 @@ react-router-dom · EmailJS · react-icons. Language: JavaScript (JSX).
 - Animations: GSAP inside `useGSAP` with a scope ref; always clean up. Never animate layout-thrashing
   properties; prefer `transform` and `opacity`.
 - Respect `prefers-reduced-motion`: provide a reduced path for every animation (fade only or none).
-- 3D: a single canvas, lazy-loaded with `React.lazy` + `Suspense`, `frameloop="demand"` or paused off-screen,
-  dispose geometries/materials on unmount, cap DPR (`dpr={[1, 1.5]}`).
+- WebGL / 3D: max two WebGL contexts on the whole site — `DotGrid` + one R3F hero object, both lazy-loaded with `React.lazy` + `Suspense` and with fallbacks (static CSS dot pattern / static `.webp` fallback on mobile, reduced motion, or no WebGL). Pause off-screen, dispose geometries/materials on unmount, cap DPR (`dpr={[1, 1.5]}`).
 - Data lives in `src/data/*.js`; components never hard-code project content.
 - Images: `.webp`, explicit width/height, lazy-loaded below the fold, meaningful `alt`.
 - Accessibility: semantic HTML, visible focus ring, labels on all inputs, ARIA only where needed.

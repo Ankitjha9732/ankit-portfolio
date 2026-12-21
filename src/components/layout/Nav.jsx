@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { FiCommand, FiMenu, FiX } from 'react-icons/fi'
+import { useCallback, useEffect, useRef } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { FiCommand, FiSend } from 'react-icons/fi'
 import { gsap, MOTION_EASE } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useResponsive'
 import { usePalette } from '../../hooks/usePalette'
@@ -8,16 +8,18 @@ import Magnetic from '../shared/Magnetic'
 import ThemeToggle from '../shared/ThemeToggle'
 
 const NAV_LINKS = [
+  { to: '/', label: 'Home' },
   { to: '/work', label: 'Work' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
 ]
 
-export default function Nav() {
-  const [hidden, setHidden] = useState(false)
-  const [openPath, setOpenPath] = useState(null)
-  const lastScrollY = useRef(0)
+function isNavActive(to, pathname) {
+  if (to === '/') return pathname === '/'
+  if (to === '/work') return pathname === '/work' || pathname.startsWith('/work/')
+  return pathname === to
+}
 
+export default function Nav() {
   const { pathname } = useLocation()
   const { isOpen, openPalette } = usePalette()
   const reduced = useReducedMotion()
@@ -25,9 +27,7 @@ export default function Nav() {
   const navListRef = useRef(null)
   const indicatorRef = useRef(null)
   const linkRefs = useRef({})
-  const drawerRef = useRef(null)
-
-  const mobileOpen = openPath === pathname
+  const hasMountedRef = useRef(false)
 
   const moveIndicatorTo = useCallback(
     (targetEl, immediate = false) => {
@@ -36,7 +36,11 @@ export default function Nav() {
       if (!indicator || !list) return
 
       if (!targetEl) {
-        gsap.to(indicator, { opacity: 0, duration: reduced || immediate ? 0 : 0.2 })
+        gsap.to(indicator, {
+          opacity: 0,
+          duration: reduced || immediate ? 0 : 0.2,
+          ease: MOTION_EASE.out,
+        })
         return
       }
 
@@ -62,183 +66,101 @@ export default function Nav() {
   )
 
   const getActiveLinkEl = useCallback(() => {
-    const activeRoute = NAV_LINKS.find((item) =>
-      item.to === '/work' ? pathname.startsWith('/work') : pathname === item.to,
-    )
+    const activeRoute = NAV_LINKS.find((item) => isNavActive(item.to, pathname))
     return activeRoute ? linkRefs.current[activeRoute.to] : null
   }, [pathname])
 
   useEffect(() => {
+    const immediate = !hasMountedRef.current
+    hasMountedRef.current = true
+
     const raf = requestAnimationFrame(() => {
-      moveIndicatorTo(getActiveLinkEl(), false)
+      moveIndicatorTo(getActiveLinkEl(), immediate)
+    })
+    let cancelled = false
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) moveIndicatorTo(getActiveLinkEl(), true)
     })
     const onResize = () => moveIndicatorTo(getActiveLinkEl(), true)
     window.addEventListener('resize', onResize)
+
     return () => {
+      cancelled = true
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
     }
   }, [getActiveLinkEl, moveIndicatorTo])
 
-  useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY
-      if (currentY < 64) {
-        setHidden(false)
-      } else if (currentY > lastScrollY.current + 8) {
-        setHidden(true)
-      } else if (currentY < lastScrollY.current - 8) {
-        setHidden(false)
-      }
-      lastScrollY.current = currentY
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    if (!mobileOpen) return
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpenPath(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [mobileOpen])
-
-  useEffect(() => {
-    const drawer = drawerRef.current
-    if (!mobileOpen || !drawer || reduced) return
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        drawer,
-        { opacity: 0, y: -10 },
-        { opacity: 1, y: 0, duration: 0.35, ease: MOTION_EASE.out, clearProps: 'transform,opacity' },
-      )
-      gsap.fromTo(
-        drawer.querySelectorAll('[data-drawer-item]'),
-        { opacity: 0, x: -10 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.35,
-          stagger: 0.05,
-          ease: MOTION_EASE.out,
-          clearProps: 'transform,opacity',
-        },
-      )
-    }, drawer)
-
-    return () => ctx.revert()
-  }, [mobileOpen, reduced])
-
   return (
-    <header
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-transform duration-base ease-out sm:px-6 ${
-        hidden && !mobileOpen ? '-translate-y-[120%]' : 'translate-y-0'
-      }`}
-    >
+    <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:px-6">
       <nav
         aria-label="Primary"
-        className="pointer-events-auto mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 rounded-full border border-border/80 bg-bg/85 px-3 shadow-md backdrop-blur-md sm:px-4"
+        className="pointer-events-auto inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md"
       >
-        <Magnetic strength={0.2}>
-          <Link
-            to="/"
-            className="inline-flex min-h-[44px] items-center rounded-full px-3 font-display text-sm font-bold tracking-tight text-text transition-colors duration-fast hover:text-accent sm:text-base"
-          >
-            Ankit Jha<span className="text-accent">.</span>
-          </Link>
-        </Magnetic>
-
-        <div
-          ref={navListRef}
-          onMouseLeave={() => moveIndicatorTo(getActiveLinkEl())}
-          className="relative hidden items-center gap-1 md:flex"
-        >
+        <div ref={navListRef} className="relative flex items-center gap-0.5 sm:gap-1">
           <span
             ref={indicatorRef}
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute left-0 top-1/2 h-9 -translate-y-1/2 rounded-full border border-border bg-surface-2"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-text shadow-sm"
           />
-          {NAV_LINKS.map((item) => (
-            <Magnetic key={item.to} strength={0.18}>
-              <NavLink
-                ref={(el) => {
-                  linkRefs.current[item.to] = el
-                }}
-                to={item.to}
-                onMouseEnter={(e) => moveIndicatorTo(e.currentTarget)}
-                onFocus={(e) => moveIndicatorTo(e.currentTarget)}
-                className={({ isActive }) =>
-                  `relative z-10 inline-flex min-h-[44px] items-center rounded-full px-4 font-mono text-xs uppercase tracking-wider transition-colors duration-fast ${
-                    isActive ? 'text-accent' : 'text-muted hover:text-text'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            </Magnetic>
-          ))}
+
+          {NAV_LINKS.map((item) => {
+            const active = isNavActive(item.to, pathname)
+            return (
+              <Magnetic key={item.to} strength={0.14}>
+                <NavLink
+                  ref={(el) => {
+                    linkRefs.current[item.to] = el
+                  }}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={`relative z-10 inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-medium tracking-tight transition-colors duration-fast sm:px-4 sm:text-sm ${
+                    active ? 'text-bg' : 'text-muted hover:bg-surface-2 hover:text-text'
+                  }`}
+                >
+                  {item.label}
+                </NavLink>
+              </Magnetic>
+            )
+          })}
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <Magnetic strength={0.2}>
+        <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-border sm:mx-1" />
+
+        <div className="flex items-center gap-0.5 sm:gap-1">
+          <Magnetic strength={0.16}>
+            <NavLink
+              to="/contact"
+              aria-label="Contact"
+              className={({ isActive }) =>
+                `inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-surface transition-all duration-fast hover:opacity-90 sm:px-4 sm:text-sm ${
+                  isActive ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface' : ''
+                }`
+              }
+            >
+              <FiSend className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Contact</span>
+            </NavLink>
+          </Magnetic>
+
+          <Magnetic strength={0.16}>
             <button
               type="button"
               onClick={openPalette}
               aria-expanded={isOpen}
               aria-label="Open command palette"
               title="Command palette (K or Ctrl+K)"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-3.5 font-mono text-xs text-muted transition-colors duration-fast hover:border-accent hover:text-text"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-xs text-muted transition-colors duration-fast hover:bg-surface-2 hover:text-text sm:px-3"
             >
-              <FiCommand className="h-3.5 w-3.5" aria-hidden="true" />
+              <FiCommand className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">K</span>
             </button>
           </Magnetic>
 
-          <ThemeToggle />
-
-          <button
-            type="button"
-            onClick={() => setOpenPath((prev) => (prev === pathname ? null : pathname))}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-surface text-text transition-colors duration-fast hover:border-accent md:hidden"
-          >
-            {mobileOpen ? <FiX className="h-4 w-4" aria-hidden="true" /> : <FiMenu className="h-4 w-4" aria-hidden="true" />}
-          </button>
+          <ThemeToggle className="border-0 bg-transparent hover:bg-surface-2" />
         </div>
       </nav>
-
-      {mobileOpen && (
-        <div
-          ref={drawerRef}
-          id="mobile-nav-drawer"
-          className="pointer-events-auto mx-auto mt-2 max-w-4xl rounded-md border border-border bg-surface/95 p-3 shadow-lg backdrop-blur-md md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                data-drawer-item
-                className={({ isActive }) =>
-                  `flex min-h-[44px] items-center justify-between rounded-sm px-4 font-mono text-sm uppercase tracking-wider transition-colors duration-fast ${
-                    isActive ? 'bg-surface-2 text-accent' : 'text-text hover:bg-surface-2'
-                  }`
-                }
-              >
-                <span>{item.label}</span>
-                <span className="text-xs text-muted" aria-hidden="true">→</span>
-              </NavLink>
-            ))}
-          </div>
-        </div>
-      )}
     </header>
   )
 }

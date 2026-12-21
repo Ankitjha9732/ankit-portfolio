@@ -3,6 +3,8 @@ export const profile = {
   title: 'Frontend Developer · React.js · MERN Stack',
   location: 'Delhi, India',
   status: 'Open to full-stack roles',
+  currentRole: 'Web Development Intern at Matrytech Solutions · B.Tech CSE (AI & ML)',
+  avatarUrl: '/avatar.webp',
   positioning:
     'I build responsive, motion-rich web apps and ship them full-stack with the MERN stack.',
   about:

@@ -94,8 +94,9 @@ VITE_EMAILJS_PUBLIC_KEY=
 ```
 Keep real values only in local `.env` and in Vercel project settings; `.env.example` holds blanks.
 
-## 3D hero rules
-- One `<Canvas>`; lazy import; `dpr={[1, 1.5]}`; `frameloop="demand"` unless the cursor is active.
-- Pause via `IntersectionObserver` when off-screen.
-- Fallback component renders a static `.webp` of the same object (mobile, no WebGL, reduced motion).
+## WebGL & 3D hero rules
+- Max two WebGL contexts on the whole site: `DotGrid` (Home hero background) + one R3F hero object (`<Canvas>`), both lazy-loaded with `React.lazy` + `Suspense` and with fallbacks.
+- `DotGrid`: static CSS `radial-gradient` dot pattern fallback on `<768px` / touch / `prefers-reduced-motion` / no WebGL2; pauses off-screen and on tab hide.
+- R3F hero object: `dpr={[1, 1.5]}`; `frameloop="demand"` unless the cursor is active; pauses via `IntersectionObserver` when off-screen.
+- R3F fallback renders a static `.webp` of the same object (mobile, no WebGL, reduced motion).
 - Model: one Draco-compressed `.glb`, under 1 MB if possible. If no model exists yet, use a placeholder primitive and a TODO.

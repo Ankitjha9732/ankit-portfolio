@@ -3,6 +3,7 @@ import { FiArrowLeft, FiExternalLink, FiGithub } from 'react-icons/fi'
 
 export default function Overview({ project }) {
   const hasLive = Boolean(project.links?.live)
+  const isComingSoon = Boolean(project.links?.liveComingSoon)
   const hasGithub = Boolean(project.links?.github)
 
   return (
@@ -33,7 +34,7 @@ export default function Overview({ project }) {
       <p className="mt-4 max-w-2xl text-lg text-muted">{project.tagline}</p>
       <p className="mt-6 max-w-3xl leading-relaxed text-text">{project.summary}</p>
 
-      {(hasLive || hasGithub) && (
+      {(hasLive || isComingSoon || hasGithub) && (
         <div className="mt-8 flex flex-wrap gap-3">
           {hasLive && (
             <a
@@ -45,6 +46,16 @@ export default function Overview({ project }) {
               Open project
               <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+          )}
+          {!hasLive && isComingSoon && (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="inline-flex min-h-[44px] cursor-not-allowed items-center rounded-full border border-border bg-surface-2 px-5 font-mono text-xs uppercase tracking-wider text-muted opacity-75"
+            >
+              Live demo: coming soon
+            </button>
           )}
           {hasGithub && (
             <a

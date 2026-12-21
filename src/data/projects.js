@@ -45,7 +45,11 @@ export const projects = [
       },
     ],
     gallery: [], // TODO: screenshots (landing, analysis, X-Ray, interview, repositories)
-    links: {}, // TODO: live URL, GitHub URL
+    links: {
+      live: null,
+      liveComingSoon: true,
+      github: null, // TODO: GitHub URL
+    },
     alsoBuilt: false,
     prev: 'restroorder',
     next: 'kashied',
@@ -104,7 +108,10 @@ export const projects = [
     ],
     whatsNext: 'MERN backend integration.',
     gallery: [], // TODO: screenshots (landing, flow cards, dashboard, course page, enquiry page) — confirm client permission
-    links: {}, // TODO: confirm whether a public link is allowed
+    links: {
+      live: 'https://kashied-frontend.vercel.app/',
+      github: null, // TODO: GitHub URL
+    },
     alsoBuilt: false,
     prev: 'repoready',
     next: 'syllabus-tracker',
@@ -132,7 +139,10 @@ export const projects = [
       label: 'Notebook & checklist',
     },
     gallery: [], // TODO: screenshots
-    links: {}, // TODO: exact GitHub URL and live demo URL
+    links: {
+      live: 'https://syllabus-tracker-beta.vercel.app/',
+      github: null, // TODO: exact GitHub URL
+    },
     alsoBuilt: false,
     prev: 'kashied',
     next: 'restroorder',
@@ -162,7 +172,10 @@ export const projects = [
       label: 'QR table tent',
     },
     gallery: [], // TODO: screenshots (menu, cart, admin orders)
-    links: {}, // TODO: exact GitHub URL and live demo URL
+    links: {
+      live: 'https://restro-order-new.vercel.app/',
+      github: null, // TODO: exact GitHub URL
+    },
     alsoBuilt: true,
     prev: 'syllabus-tracker',
     next: 'repoready',

@@ -1,8 +1,66 @@
+import { useEffect, useRef } from 'react'
+import { gsap, MOTION_EASE } from '../../lib/gsap'
+import { useReducedMotion } from '../../hooks/useResponsive'
+import SpotlightCard from '../../components/shared/SpotlightCard'
 import { certifications, skillGroups } from '../../data/skills'
 
 export default function SkillsCluster() {
+  const reduced = useReducedMotion()
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || reduced) return
+
+    const ctx = gsap.context(() => {
+      const cards = el.querySelectorAll('[data-skill-card]')
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: MOTION_EASE.out,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 82%',
+            once: true,
+          },
+        },
+      )
+
+      const pills = el.querySelectorAll('[data-skill-pill]')
+      gsap.fromTo(
+        pills,
+        { opacity: 0, scale: 0.92 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.45,
+          stagger: 0.025,
+          ease: MOTION_EASE.out,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 78%',
+            once: true,
+          },
+        },
+      )
+    }, el)
+
+    return () => ctx.revert()
+  }, [reduced])
+
   return (
-    <section aria-labelledby="skills-heading" className="border-b border-border py-14">
+    <section
+      ref={sectionRef}
+      aria-labelledby="skills-heading"
+      className="border-b border-border py-16"
+    >
       <p className="kicker">Capabilities</p>
       <h2
         id="skills-heading"
@@ -14,9 +72,10 @@ export default function SkillsCluster() {
 
       <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group) => (
-          <div
+          <SpotlightCard
             key={group.group}
-            className="rounded-md border border-border bg-surface p-6"
+            data-skill-card
+            className="p-6 transition-transform duration-fast hover:-translate-y-1"
           >
             <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
               {group.group}
@@ -25,17 +84,18 @@ export default function SkillsCluster() {
               {group.items.map((item) => (
                 <li
                   key={item}
+                  data-skill-pill
                   className="rounded-sm bg-surface-2 px-2.5 py-1 font-mono text-xs text-text"
                 >
                   {item}
                 </li>
               ))}
             </ul>
-          </div>
+          </SpotlightCard>
         ))}
       </div>
 
-      <div className="mt-10 rounded-md border border-border bg-surface p-6">
+      <SpotlightCard data-skill-card className="mt-10 p-6">
         <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
           Certifications
         </h3>
@@ -43,13 +103,14 @@ export default function SkillsCluster() {
           {certifications.map((cert) => (
             <li
               key={cert}
+              data-skill-pill
               className="rounded-full border border-border px-3.5 py-1 font-mono text-xs text-text"
             >
               {cert}
             </li>
           ))}
         </ul>
-      </div>
+      </SpotlightCard>
     </section>
   )
 }

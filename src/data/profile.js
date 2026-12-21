@@ -10,5 +10,5 @@ export const profile = {
   email: 'ankitjha87889@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ankitjhaa/',
   github: 'https://github.com/Ankitjha9732',
-  resumeUrl: '/resume.pdf', // TODO: add public/resume.pdf
+  resumeUrl: '/resume.pdf',
 }

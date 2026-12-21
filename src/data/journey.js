@@ -5,9 +5,9 @@ export const journey = [
     where: 'Government Polytechnic Muzaffarpur, Bihar',
   },
   {
-    when: 'Dec 2022 – Jan 2023',
-    what: 'Web Development Trainee: mentored training in foundational front-end and back-end development',
-    where: 'Gowox Infotech Private Limited, Muzaffarpur',
+    when: 'December 2022 – January 2023',
+    what: 'Web Development Trainee: completed mentored industrial training in foundational front-end and back-end website development; practiced web development through mentored exercises, building an early foundation for later full-stack development',
+    where: 'Gowox Infotech Private Limited, Muzaffarpur, Bihar',
   },
   {
     when: '2024 – 2027',
@@ -15,8 +15,8 @@ export const journey = [
     where: 'Chaudhary Devi Lal University (CDLU), Sirsa',
   },
   {
-    when: 'Jul 2026 – Present',
-    what: 'Web Development Intern (MERN Stack): full-stack apps and responsive React interfaces; REST APIs and MongoDB; code reviews, debugging, Agile standups',
-    where: 'Matrytech Solutions Pvt. Ltd., Gurugram',
+    when: 'July 2026 – Present',
+    what: 'Web Development Intern (MERN Stack): develop full-stack applications and responsive React interfaces using MongoDB, Express.js, React.js and Node.js; build REST APIs, manage MongoDB data, and participate in code reviews, debugging and Agile standups',
+    where: 'Matrytech Solutions Pvt. Ltd., Gurugram, Haryana',
   },
 ]

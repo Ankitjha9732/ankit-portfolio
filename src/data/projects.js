@@ -141,7 +141,7 @@ export const projects = [
     gallery: [], // TODO: screenshots
     links: {
       live: 'https://syllabus-tracker-beta.vercel.app/',
-      github: null, // TODO: exact GitHub URL
+      github: 'https://github.com/Ankitjha9732/SYLLABUS-TRACKER',
     },
     alsoBuilt: false,
     prev: 'kashied',
@@ -174,7 +174,7 @@ export const projects = [
     gallery: [], // TODO: screenshots (menu, cart, admin orders)
     links: {
       live: 'https://restro-order-new.vercel.app/',
-      github: null, // TODO: exact GitHub URL
+      github: 'https://github.com/Ankitjha9732/restro-order-new',
     },
     alsoBuilt: true,
     prev: 'syllabus-tracker',

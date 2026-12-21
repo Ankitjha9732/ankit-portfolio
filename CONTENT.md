@@ -12,7 +12,7 @@ Only use facts written here. Do not invent metrics, ratings, clients, testimonia
 - Email: ankitjha87889@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ankitjhaa/
 - GitHub: https://github.com/Ankitjha9732
-- Resume: `/resume.pdf` (TODO: I will add the file)
+- Resume: `/resume.pdf` (already added to `public/` by me; do not overwrite or regenerate it)
 
 ## About (draft)
 Final-year B.Tech student in Computer Science Engineering (AI and ML), with a diploma in Computer Science Engineering.
@@ -25,9 +25,9 @@ where I can contribute to collaborative product development.
 | When | What | Where |
 |---|---|---|
 | 2021 – 2024 | Diploma in Computer Science and Engineering | Government Polytechnic Muzaffarpur, Bihar |
-| Dec 2022 – Jan 2023 | Web Development Trainee: mentored training in foundational front-end and back-end development | Gowox Infotech Private Limited, Muzaffarpur |
+| December 2022 – January 2023 | Web Development Trainee: completed mentored industrial training in foundational front-end and back-end website development; practiced web development through mentored exercises, building an early foundation for later full-stack development | Gowox Infotech Private Limited, Muzaffarpur, Bihar |
 | 2024 – 2027 | B.Tech in Computer Science Engineering (AI and ML) | Chaudhary Devi Lal University (CDLU), Sirsa |
-| Jul 2026 – Present | Web Development Intern (MERN Stack): full-stack apps and responsive React interfaces; REST APIs and MongoDB; code reviews, debugging, Agile standups | Matrytech Solutions Pvt. Ltd., Gurugram |
+| July 2026 – Present | Web Development Intern (MERN Stack): develop full-stack applications and responsive React interfaces using MongoDB, Express.js, React.js and Node.js; build REST APIs, manage MongoDB data, and participate in code reviews, debugging and Agile standups | Matrytech Solutions Pvt. Ltd., Gurugram, Haryana |
 
 ## Skills (group as shown)
 - Languages: JavaScript, Java, Python, SQL
@@ -52,7 +52,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Highlights to show: repo analysis, X-Ray view, interview practice, repositories page, landing page with a color-shifting background, glass navbar that changes on scroll, layered window-card product showcase, cream light theme, responsive from mobile to desktop.
 - Design decisions (true to my work): reactbits.dev-inspired landing; transparent-to-glass navbar; fully responsive layouts redesigned for phone.
 - Object idea: laptop or interview card
-- Links: TODO live URL, TODO GitHub URL
+- Links: live site not available yet (project is still in the building phase). Show a disabled "Live demo: coming soon" state, not a broken link. GitHub: TODO (add if the repo is public)
 - Gallery: TODO screenshots (landing, analysis, X-Ray, interview, repositories)
 
 ## 2. KashiED — slug `kashied`
@@ -69,7 +69,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Design decisions: sky-blue academic theme; liquid-glass option cards; minimal course dashboard; dedicated "View course" page; waitlist and enquiry forms; no invented ratings or tutor claims since it is a demo.
 - What's next: MERN backend integration.
 - Object idea: book or globe
-- Links: TODO (client prototype, confirm whether a public link is allowed)
+- Links: live https://kashied-frontend.vercel.app/ · GitHub: TODO (confirm client permission before linking publicly)
 - Gallery: TODO screenshots (landing, flow cards, dashboard, course page, enquiry page). Confirm client permission before publishing.
 
 ## 3. Syllabus Tracker — slug `syllabus-tracker`
@@ -78,7 +78,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Role: Design and development.
 - Stack: React.js, Vite, Tailwind CSS, React Router, Axios, Framer Motion.
 - Object idea: notebook or checklist
-- Links: GitHub (TODO exact URL), TODO live demo URL
+- Links: live https://syllabus-tracker-beta.vercel.app/ · GitHub https://github.com/Ankitjha9732/SYLLABUS-TRACKER
 - Gallery: TODO screenshots
 
 ## 4. RestroOrder — slug `restroorder` (show under "Also built")
@@ -87,7 +87,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Role: Full-stack design and development.
 - Stack: React.js, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, JWT, Socket.IO.
 - Object idea: QR table tent or menu card
-- Links: GitHub (TODO exact URL), TODO live demo URL
+- Links: live https://restro-order-new.vercel.app/ · GitHub https://github.com/Ankitjha9732/restro-order-new
 - Gallery: TODO screenshots (menu, cart, admin orders)
 
 ---

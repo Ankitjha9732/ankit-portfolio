@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { gsap, MOTION_EASE } from '../lib/gsap'
+import { useReducedMotion } from '../hooks/useResponsive'
 import { getProjectBySlug } from '../data/projects'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import Overview from '../features/case-study/Overview'
@@ -10,6 +13,8 @@ import NextProject from '../features/case-study/NextProject'
 export default function CaseStudy() {
   const { slug } = useParams()
   const project = getProjectBySlug(slug)
+  const reduced = useReducedMotion()
+  const articleRef = useRef(null)
 
   useDocumentMeta({
     title: project ? `${project.title} — Ankit Jha` : 'Project Not Found — Ankit Jha',
@@ -18,6 +23,36 @@ export default function CaseStudy() {
       : 'The requested project case study could not be found.',
     path: `/work/${slug}`,
   })
+
+  useEffect(() => {
+    const el = articleRef.current
+    if (!el || !project || reduced) return
+
+    const ctx = gsap.context(() => {
+      const blocks = el.querySelectorAll('header, section, nav')
+      blocks.forEach((block, i) => {
+        gsap.fromTo(
+          block,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            delay: i === 0 ? 0.05 : 0,
+            ease: MOTION_EASE.out,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: block,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        )
+      })
+    }, el)
+
+    return () => ctx.revert()
+  }, [project, reduced])
 
   if (!project) {
     return (
@@ -38,7 +73,7 @@ export default function CaseStudy() {
   }
 
   return (
-    <article className="container-port py-16 md:py-24">
+    <article ref={articleRef} className="container-port py-16 md:py-24">
       <Overview project={project} />
 
       {project.brief && (

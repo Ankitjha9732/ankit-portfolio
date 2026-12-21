@@ -1,10 +1,41 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { gsap, MOTION_EASE } from '../../lib/gsap'
+import { useReducedMotion } from '../../hooks/useResponsive'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const reduced = useReducedMotion()
+  const footerRef = useRef(null)
+
+  useEffect(() => {
+    const el = footerRef.current
+    if (!el || reduced) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: MOTION_EASE.out,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 95%',
+            once: true,
+          },
+        },
+      )
+    }, el)
+
+    return () => ctx.revert()
+  }, [reduced])
 
   return (
-    <footer className="border-t border-border bg-bg py-12">
+    <footer ref={footerRef} className="border-t border-border bg-bg py-12">
       <div className="container-port flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-base font-bold text-text">Ankit Jha</p>

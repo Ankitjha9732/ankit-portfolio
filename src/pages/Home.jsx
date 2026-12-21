@@ -30,6 +30,7 @@ export default function Home() {
     path: '/',
   })
   const heroRef = useRef(null)
+  const pageRef = useRef(null)
   const quality = useGraphicQuality()
   const reduced = useReducedMotion()
   const [webglReady] = useState(() => hasWebGL())
@@ -38,24 +39,77 @@ export default function Home() {
 
   useEffect(() => {
     const el = heroRef.current
-    if (!el || reduced) return
+    const page = pageRef.current
+    if (!el || !page || reduced) return
 
     let ctx
     const unsubscribe = onSystemReady(() => {
       ctx = gsap.context(() => {
         gsap.fromTo(
           el.querySelectorAll('[data-hero-reveal]'),
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: 0.75,
             stagger: 0.08,
             ease: MOTION_EASE.out,
             clearProps: 'transform,opacity',
           },
         )
-      }, el)
+
+        gsap.to(el.querySelector('[data-hero-content]'), {
+          y: -36,
+          opacity: 0.85,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        })
+
+        const workCards = page.querySelectorAll('[data-home-work-card]')
+        if (workCards.length) {
+          gsap.fromTo(
+            workCards,
+            { opacity: 0, y: 34 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              stagger: 0.1,
+              ease: MOTION_EASE.out,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: workCards[0],
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          )
+        }
+
+        page.querySelectorAll('[data-home-section]').forEach((sec) => {
+          gsap.fromTo(
+            sec,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: MOTION_EASE.out,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: sec,
+                start: 'top 85%',
+                once: true,
+              },
+            },
+          )
+        })
+      }, page)
     })
 
     return () => {
@@ -65,7 +119,7 @@ export default function Home() {
   }, [reduced])
 
   return (
-    <>
+    <div ref={pageRef}>
       <section
         ref={heroRef}
         aria-labelledby="hero-heading"
@@ -73,7 +127,7 @@ export default function Home() {
       >
         <HeroLayers containerRef={heroRef} />
 
-        <div className="container-port relative z-10 grid items-center gap-12 lg:grid-cols-12">
+        <div data-hero-content className="container-port relative z-10 grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div
               data-hero-reveal
@@ -172,13 +226,19 @@ export default function Home() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
+              <div key={project.slug} data-home-work-card className="h-full">
+                <ProjectCard project={project} index={index} />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="home-about-heading" className="border-t border-border py-20">
+      <section
+        data-home-section
+        aria-labelledby="home-about-heading"
+        className="border-t border-border py-20"
+      >
         <div className="container-port grid gap-8 md:grid-cols-12 md:items-center">
           <div className="md:col-span-8">
             <p className="kicker">About</p>
@@ -206,7 +266,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="home-contact-heading" className="border-t border-border py-20">
+      <section
+        data-home-section
+        aria-labelledby="home-contact-heading"
+        className="border-t border-border py-20"
+      >
         <div className="container-port flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
           <div>
             <p className="kicker">Contact</p>
@@ -222,14 +286,16 @@ export default function Home() {
               development.
             </p>
           </div>
-          <Link
-            to="/contact"
-            className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
-          >
-            Get in touch
-          </Link>
+          <Magnetic strength={0.2}>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+            >
+              Get in touch
+            </Link>
+          </Magnetic>
         </div>
       </section>
-    </>
+    </div>
   )
 }

@@ -13,8 +13,9 @@ export function useMagnetic(strength = 0.4) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const mq = window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)')
-    if (mq.matches) return
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!fine || reduced) return
 
     const xTo = gsap.quickTo(el, 'x', { duration: 0.4, ease: 'power3.out' })
     const yTo = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' })

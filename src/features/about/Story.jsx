@@ -141,7 +141,7 @@ export default function Story() {
             <a
               href={profile.resumeUrl}
               download="Ankit_Jha_Resume.pdf"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90 active:opacity-90"
             >
               <FiDownload className="h-3.5 w-3.5" aria-hidden="true" />
               Download resume
@@ -167,7 +167,7 @@ export default function Story() {
             <p className="font-mono text-[10px] uppercase tracking-wider text-accent">
               {item.label}
             </p>
-            <p className="mt-1 font-display text-lg font-bold text-text">{item.value}</p>
+            <p className="mt-1 break-words font-display text-lg font-bold text-text">{item.value}</p>
           </div>
         ))}
       </div>

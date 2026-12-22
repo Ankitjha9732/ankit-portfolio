@@ -95,11 +95,14 @@ export default function Home() {
             return
           }
 
+          const isMobile = window.matchMedia('(max-width: 767px)').matches
           const tl = gsap.timeline({ defaults: { ease: MOTION_EASE.out } })
           const badges = el.querySelectorAll('[data-hero-badge]')
           const layers = el.querySelectorAll('[data-hero-layer]')
+          const heading = el.querySelector('#hero-heading')
           const titleItems = el.querySelectorAll('#hero-heading [data-split-item]')
           const kicker = el.querySelector('[data-hero-kicker]')
+          const positioning = el.querySelector('[data-hero-positioning]')
           const positioningItems = el.querySelectorAll('[data-hero-positioning] [data-split-item]')
           const actions = el.querySelector('[data-hero-actions]')
           const visual = el.querySelector('[data-hero-visual]')
@@ -120,18 +123,49 @@ export default function Home() {
             )
           }
 
-          if (titleItems.length) {
-            tl.from(
-              titleItems,
-              {
-                yPercent: 115,
-                opacity: 0,
-                duration: 0.85,
-                stagger: 0.09,
-                clearProps: 'transform,opacity',
-              },
-              0.06,
-            )
+          if (isMobile) {
+            const copyTargets = [heading, positioning].filter(Boolean)
+            if (copyTargets.length) {
+              tl.from(
+                copyTargets,
+                {
+                  opacity: 0,
+                  y: 12,
+                  duration: 0.5,
+                  stagger: 0.06,
+                  clearProps: 'transform,opacity',
+                },
+                0.06,
+              )
+            }
+          } else {
+            if (titleItems.length) {
+              tl.from(
+                titleItems,
+                {
+                  yPercent: 115,
+                  opacity: 0,
+                  duration: 0.85,
+                  stagger: 0.09,
+                  clearProps: 'transform,opacity',
+                },
+                0.06,
+              )
+            }
+
+            if (positioningItems.length) {
+              tl.from(
+                positioningItems,
+                {
+                  yPercent: 110,
+                  opacity: 0,
+                  duration: 0.6,
+                  stagger: 0.016,
+                  clearProps: 'transform,opacity',
+                },
+                0.24,
+              )
+            }
           }
 
           if (kicker) {
@@ -139,20 +173,6 @@ export default function Home() {
               kicker,
               { yPercent: 105, opacity: 0, duration: 0.65, clearProps: 'transform,opacity' },
               0.18,
-            )
-          }
-
-          if (positioningItems.length) {
-            tl.from(
-              positioningItems,
-              {
-                yPercent: 110,
-                opacity: 0,
-                duration: 0.6,
-                stagger: 0.016,
-                clearProps: 'transform,opacity',
-              },
-              0.24,
             )
           }
 
@@ -175,14 +195,14 @@ export default function Home() {
           const heroContent = el.querySelector('[data-hero-content]')
           if (heroContent) {
             gsap.to(heroContent, {
-              y: -40,
-              opacity: 0.86,
+              y: isMobile ? -16 : -40,
+              opacity: isMobile ? 0.92 : 0.86,
               ease: 'none',
               scrollTrigger: {
                 trigger: el,
                 start: 'top top',
                 end: 'bottom top',
-                scrub: 0.6,
+                scrub: isMobile ? 0.3 : 0.6,
                 onUpdate: (self) => {
                   scrollProgressRef.current = self.progress
                   scrollSubscribersRef.current.forEach((fn) => fn(self.progress))
@@ -195,9 +215,9 @@ export default function Home() {
           if (workCards.length) {
             gsap.from(workCards, {
               opacity: 0,
-              y: 34,
-              duration: 0.7,
-              stagger: 0.1,
+              y: isMobile ? 20 : 34,
+              duration: isMobile ? 0.55 : 0.7,
+              stagger: isMobile ? 0.07 : 0.1,
               ease: MOTION_EASE.out,
               clearProps: 'transform,opacity',
               scrollTrigger: {
@@ -211,8 +231,8 @@ export default function Home() {
           page.querySelectorAll('[data-home-section]').forEach((sec) => {
             gsap.from(sec, {
               opacity: 0,
-              y: 28,
-              duration: 0.7,
+              y: isMobile ? 18 : 28,
+              duration: isMobile ? 0.55 : 0.7,
               ease: MOTION_EASE.out,
               clearProps: 'transform,opacity',
               scrollTrigger: {
@@ -239,7 +259,7 @@ export default function Home() {
       <section
         ref={heroRef}
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-28 pt-16 md:py-24"
+        className="relative flex min-h-dvh items-center justify-center overflow-hidden pb-28 pt-16 md:py-24"
       >
         <DotGridBackground subscribePointer={subscribePointer} />
         <HeroLayers containerRef={heroRef} subscribePointer={subscribePointer} />
@@ -294,8 +314,7 @@ export default function Home() {
               id="hero-heading"
               text={profile.name}
               data-hero-fade
-              className="mt-5 font-display font-bold leading-[0.98] tracking-tight text-text"
-              style={{ fontSize: 'clamp(2.75rem, 6vw, 4.75rem)' }}
+              className="mt-5 max-w-full font-display text-[2.5rem] font-bold leading-[0.98] tracking-tight text-text sm:text-[length:clamp(2.75rem,6vw,4.75rem)]"
             />
 
             <div className="mt-4 overflow-hidden">
@@ -324,7 +343,7 @@ export default function Home() {
               <Magnetic strength={0.25}>
                 <Link
                   to="/work"
-                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90 active:opacity-90"
                 >
                   View work
                 </Link>
@@ -334,7 +353,7 @@ export default function Home() {
                 <a
                   href={profile.resumeUrl}
                   download="Ankit_Jha_Resume.pdf"
-                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent active:border-accent active:text-accent"
                 >
                   Download resume
                 </a>
@@ -342,14 +361,14 @@ export default function Home() {
 
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex h-11 min-h-[44px] items-center px-3 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
+                className="inline-flex h-11 min-h-[44px] items-center px-3 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text active:text-text"
               >
                 Email
               </a>
             </div>
 
             {!show3D && (
-              <div data-hero-visual data-hero-fade className="mt-10 flex justify-center lg:hidden">
+              <div data-hero-visual data-hero-fade className="mt-8 flex w-full justify-center sm:mt-10">
                 <HeroFallback />
               </div>
             )}
@@ -372,7 +391,7 @@ export default function Home() {
             </div>
             <Link
               to="/work"
-              className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-accent hover:underline"
+              className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-wider text-accent hover:underline active:underline"
             >
               View work →
             </Link>
@@ -412,7 +431,7 @@ export default function Home() {
           <div className="flex md:col-span-4 md:justify-end">
             <Link
               to="/about"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent active:border-accent active:text-accent"
             >
               More about me
             </Link>
@@ -443,7 +462,7 @@ export default function Home() {
           <Magnetic strength={0.2}>
             <Link
               to="/contact"
-              className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90 active:opacity-90"
             >
               Get in touch
             </Link>

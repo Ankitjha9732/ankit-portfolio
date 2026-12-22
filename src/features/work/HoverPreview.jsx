@@ -1,18 +1,16 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../../lib/gsap'
-import { useReducedMotion } from '../../hooks/useResponsive'
+import { useFinePointer, useReducedMotion } from '../../hooks/useResponsive'
 
 export default function HoverPreview({ project, visible }) {
   const reduced = useReducedMotion()
+  const finePointer = useFinePointer()
   const previewRef = useRef(null)
   const posRef = useRef({ xTo: null, yTo: null })
 
   useEffect(() => {
     const el = previewRef.current
-    if (!el || reduced) return
-
-    const isTouch = window.matchMedia('(hover: none)').matches
-    if (isTouch) return
+    if (!el || reduced || !finePointer) return
 
     posRef.current.xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' })
     posRef.current.yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' })
@@ -24,9 +22,9 @@ export default function HoverPreview({ project, visible }) {
 
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
-  }, [reduced])
+  }, [reduced, finePointer])
 
-  if (reduced || !project) return null
+  if (reduced || !finePointer || !project) return null
 
   return (
     <div

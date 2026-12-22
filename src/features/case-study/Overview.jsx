@@ -10,7 +10,7 @@ export default function Overview({ project }) {
     <header className="border-b border-border pb-12">
       <Link
         to="/work"
-        className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-accent"
+        className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-accent active:text-accent"
       >
         <FiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         Back to work
@@ -41,7 +41,7 @@ export default function Overview({ project }) {
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90 active:opacity-90"
             >
               Open project
               <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -62,7 +62,7 @@ export default function Overview({ project }) {
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-5 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-5 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent active:border-accent active:text-accent"
             >
               <FiGithub className="h-3.5 w-3.5" aria-hidden="true" />
               GitHub
@@ -71,7 +71,7 @@ export default function Overview({ project }) {
         </div>
       )}
 
-      <dl className="mt-10 grid gap-6 rounded-md border border-border bg-surface p-6 sm:grid-cols-3">
+      <dl className="mt-10 grid gap-6 rounded-md border border-border bg-surface p-5 sm:grid-cols-3 sm:p-6">
         <div>
           <dt className="font-mono text-xs uppercase tracking-wider text-muted">Role</dt>
           <dd className="mt-1.5 text-sm font-medium text-text">{project.role}</dd>
@@ -86,7 +86,7 @@ export default function Overview({ project }) {
             {project.stack.map((item) => (
               <span
                 key={item}
-                className="rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-text"
+                className="max-w-full break-words rounded-sm bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-text"
               >
                 {item}
               </span>

@@ -18,8 +18,8 @@ export default function SpotlightCard({
     if (!root || !glow) return undefined
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-    const touch = window.matchMedia?.('(hover: none)').matches ?? false
-    if (reduce || touch) return undefined
+    const fine = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false
+    if (reduce || !fine) return undefined
 
     const onMove = (e) => {
       const rect = root.getBoundingClientRect()
@@ -46,7 +46,7 @@ export default function SpotlightCard({
   return (
     <div
       ref={rootRef}
-      className={`relative overflow-hidden rounded-md border border-border bg-surface transition-colors duration-fast hover:border-accent ${className}`}
+      className={`relative overflow-hidden rounded-md border border-border bg-surface transition-colors duration-fast hover:border-accent active:border-accent ${className}`}
       {...rest}
     >
       <span

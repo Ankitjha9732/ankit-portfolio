@@ -118,11 +118,11 @@ export default function Timeline() {
               className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent"
             />
             <div data-timeline-content>
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">
+              <p className="break-words font-mono text-xs uppercase tracking-wider text-accent">
                 {entry.when}
               </p>
-              <h3 className="mt-1 font-display text-lg font-bold text-text">{entry.what}</h3>
-              <p className="mt-1 text-sm text-muted">{entry.where}</p>
+              <h3 className="mt-1 break-words font-display text-lg font-bold text-text">{entry.what}</h3>
+              <p className="mt-1 break-words text-sm text-muted">{entry.where}</p>
             </div>
           </li>
         ))}
@@ -133,16 +133,16 @@ export default function Timeline() {
           <div
             key={edu.id}
             data-edu-card
-            className="rounded-md border border-border bg-surface p-6 transition-transform duration-fast hover:-translate-y-1 hover:border-accent"
+            className="rounded-md border border-border bg-surface p-5 transition-transform duration-fast hover:-translate-y-1 hover:border-accent sm:p-6"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs text-accent">{edu.period}</span>
-              <span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted">
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted">
                 {edu.status}
               </span>
             </div>
-            <h3 className="mt-3 font-display text-lg font-bold text-text">{edu.degree}</h3>
-            <p className="mt-1 text-sm text-muted">{edu.institution}</p>
+            <h3 className="mt-3 break-words font-display text-lg font-bold text-text">{edu.degree}</h3>
+            <p className="mt-1 break-words text-sm text-muted">{edu.institution}</p>
           </div>
         ))}
       </div>

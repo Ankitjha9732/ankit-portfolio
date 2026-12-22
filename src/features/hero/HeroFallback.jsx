@@ -31,18 +31,18 @@ export default function HeroFallback() {
   return (
     <div
       ref={cardRef}
-      className="relative flex aspect-square w-full max-w-[300px] items-center justify-center rounded-lg border border-border bg-surface p-8 shadow-md will-change-transform sm:max-w-[340px]"
+      className="relative flex aspect-square w-full max-w-[220px] items-center justify-center rounded-lg border border-border bg-surface p-6 shadow-md will-change-transform sm:max-w-[300px] sm:p-8"
       aria-hidden="true"
     >
-      <div className="absolute inset-4 rounded-md border border-dashed border-border" />
+      <div className="absolute inset-3 rounded-md border border-dashed border-border sm:inset-4" />
       <div className="relative flex flex-col items-center text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-md border border-border bg-surface-2 shadow-sm">
+        <div className="flex h-16 w-16 items-center justify-center rounded-md border border-border bg-surface-2 shadow-sm sm:h-20 sm:w-20">
           <span className="font-display text-2xl font-bold text-accent">AJ</span>
         </div>
         <p className="mt-4 font-mono text-xs uppercase tracking-wider text-text">
           Full-Stack Desk
         </p>
-        <p className="mt-1 font-mono text-[11px] text-muted">
+        <p className="mt-1 max-w-full font-mono text-[11px] leading-relaxed text-muted">
           React · Node · Express · MongoDB
         </p>
       </div>

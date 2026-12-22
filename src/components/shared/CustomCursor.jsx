@@ -14,9 +14,9 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    const mqHover = window.matchMedia('(hover: none)')
+    const mqFine = window.matchMedia('(hover: hover) and (pointer: fine)')
     const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (mqHover.matches || mqReduce.matches) return
+    if (!mqFine.matches || mqReduce.matches) return
 
     const dot = dotRef.current
     const ring = ringRef.current
@@ -99,13 +99,13 @@ export default function CustomCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-accent"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-accent opacity-0"
       />
       <div
         ref={ringRef}
         aria-hidden="true"
         style={{ borderColor: 'rgba(var(--accent-rgb), 0.45)' }}
-        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full border"
+        className="pointer-events-none fixed left-0 top-0 z-[100] h-9 w-9 rounded-full border opacity-0"
       />
     </>
   )

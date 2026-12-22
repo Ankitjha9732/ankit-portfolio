@@ -92,10 +92,10 @@ export default function Nav() {
   }, [getActiveLinkEl, moveIndicatorTo])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] sm:bottom-6 sm:px-6 sm:pb-0">
       <nav
         aria-label="Primary"
-        className="pointer-events-auto inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md"
+        className="pointer-events-auto inline-flex max-w-full items-center gap-0.5 rounded-full border border-border bg-surface/95 p-1 shadow-lg backdrop-blur-md sm:gap-1 sm:p-1.5"
       >
         <div ref={navListRef} className="relative flex items-center gap-0.5 sm:gap-1">
           <span
@@ -115,8 +115,10 @@ export default function Nav() {
                   }}
                   to={item.to}
                   end={item.to === '/'}
-                  className={`relative z-10 inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-medium tracking-tight transition-colors duration-fast sm:px-4 sm:text-sm ${
-                    active ? 'text-bg' : 'text-muted hover:bg-surface-2 hover:text-text'
+                  className={`relative z-10 inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-2 text-xs font-medium tracking-tight transition-colors duration-fast sm:px-4 sm:text-sm ${
+                    active
+                      ? 'text-bg'
+                      : 'text-muted hover:bg-surface-2 hover:text-text active:bg-surface-2 active:text-text'
                   }`}
                 >
                   {item.label}
@@ -134,7 +136,7 @@ export default function Nav() {
               to="/contact"
               aria-label="Contact"
               className={({ isActive }) =>
-                `inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-surface transition-all duration-fast hover:opacity-90 sm:px-4 sm:text-sm ${
+                `inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-surface transition-all duration-fast hover:opacity-90 active:opacity-90 sm:px-4 sm:text-sm ${
                   isActive ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface' : ''
                 }`
               }
@@ -151,14 +153,14 @@ export default function Nav() {
               aria-expanded={isOpen}
               aria-label="Open command palette"
               title="Command palette (K or Ctrl+K)"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-xs text-muted transition-colors duration-fast hover:bg-surface-2 hover:text-text sm:px-3"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-xs text-muted transition-colors duration-fast hover:bg-surface-2 hover:text-text active:bg-surface-2 active:text-text sm:px-3"
             >
               <FiCommand className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline">K</span>
             </button>
           </Magnetic>
 
-          <ThemeToggle className="border-0 bg-transparent hover:bg-surface-2" />
+          <ThemeToggle className="border-0 bg-transparent hover:bg-surface-2 active:bg-surface-2" />
         </div>
       </nav>
     </header>

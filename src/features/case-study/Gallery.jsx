@@ -62,17 +62,17 @@ export default function Gallery({ gallery }) {
           aria-modal="true"
           aria-label={activeItem.alt}
           onClick={() => setActiveItem(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-bg/90 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] max-w-5xl overflow-hidden rounded-md border border-border bg-surface p-2 shadow-lg"
+            className="relative max-h-[90dvh] w-full max-w-5xl overflow-hidden rounded-md border border-border bg-surface p-2 shadow-lg"
           >
             <button
               type="button"
               onClick={() => setActiveItem(null)}
               aria-label="Close image preview"
-              className="absolute right-4 top-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-surface text-text hover:border-accent"
+              className="absolute right-4 top-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border bg-surface text-text hover:border-accent active:border-accent"
             >
               <FiX className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -81,7 +81,7 @@ export default function Gallery({ gallery }) {
               alt={activeItem.alt}
               width={1280}
               height={720}
-              className="max-h-[82vh] w-auto rounded-sm object-contain"
+              className="mx-auto max-h-[78dvh] w-auto max-w-full rounded-sm object-contain sm:max-h-[82dvh]"
             />
           </div>
         </div>

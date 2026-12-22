@@ -118,13 +118,13 @@ export default function CommandPalette() {
                 ? `cmd-${filtered[safeActiveIndex].id}`
                 : undefined
             }
-            className="h-14 w-full bg-transparent text-sm text-text placeholder:text-muted focus:outline-none"
+            className="h-14 w-full min-w-0 bg-transparent text-base text-text placeholder:text-muted focus:outline-none sm:text-sm"
           />
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close command palette"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-muted hover:text-text"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-sm text-muted hover:text-text active:text-text"
           >
             <FiX className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -140,7 +140,7 @@ export default function CommandPalette() {
           id="command-palette-list"
           role="listbox"
           aria-label="Commands"
-          className="max-h-[340px] overflow-y-auto p-2"
+          className="max-h-[50dvh] overflow-y-auto p-2 sm:max-h-[340px]"
         >
           {filtered.length === 0 ? (
             <li className="px-3 py-8 text-center font-mono text-xs text-muted">
@@ -165,17 +165,19 @@ export default function CommandPalette() {
                       cmd.run()
                     }}
                     className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left transition-colors duration-fast ${
-                      active ? 'bg-surface-2 text-accent' : 'text-text hover:bg-surface-2'
+                      active ? 'bg-surface-2 text-accent' : 'text-text hover:bg-surface-2 active:bg-surface-2'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted">
                         {cmd.group}
                       </span>
-                      <span className="text-sm font-medium">{cmd.label}</span>
+                      <span className="break-words text-sm font-medium">{cmd.label}</span>
                     </div>
                     {cmd.meta && (
-                      <span className="font-mono text-[11px] text-muted">{cmd.meta}</span>
+                      <span className="max-w-[45%] shrink-0 break-words text-right font-mono text-[11px] text-muted">
+                        {cmd.meta}
+                      </span>
                     )}
                   </button>
                 </li>
@@ -184,7 +186,7 @@ export default function CommandPalette() {
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-border px-4 py-2.5 font-mono text-[11px] text-muted">
+        <div className="hidden items-center justify-between border-t border-border px-4 py-2.5 font-mono text-[11px] text-muted sm:flex">
           <span>↑↓ navigate · ↵ select</span>
           <span>Esc to close</span>
         </div>

@@ -75,7 +75,7 @@ export default function SkillsCluster() {
           <SpotlightCard
             key={group.group}
             data-skill-card
-            className="p-6 transition-transform duration-fast hover:-translate-y-1"
+            className="p-5 transition-transform duration-fast hover:-translate-y-1 sm:p-6"
           >
             <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
               {group.group}
@@ -85,7 +85,7 @@ export default function SkillsCluster() {
                 <li
                   key={item}
                   data-skill-pill
-                  className="rounded-sm bg-surface-2 px-2.5 py-1 font-mono text-xs text-text"
+                  className="max-w-full break-words rounded-sm bg-surface-2 px-2.5 py-1 font-mono text-xs text-text"
                 >
                   {item}
                 </li>
@@ -95,7 +95,7 @@ export default function SkillsCluster() {
         ))}
       </div>
 
-      <SpotlightCard data-skill-card className="mt-10 p-6">
+      <SpotlightCard data-skill-card className="mt-10 p-5 sm:p-6">
         <h3 className="font-mono text-xs uppercase tracking-wider text-accent">
           Certifications
         </h3>
@@ -104,7 +104,7 @@ export default function SkillsCluster() {
             <li
               key={cert}
               data-skill-pill
-              className="rounded-full border border-border px-3.5 py-1 font-mono text-xs text-text"
+              className="max-w-full break-words rounded-full border border-border px-3.5 py-1 font-mono text-xs text-text"
             >
               {cert}
             </li>

@@ -66,9 +66,9 @@ export default function Contact() {
             <li>
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex min-h-[44px] items-center gap-3 font-mono text-xs text-text transition-colors duration-fast hover:text-accent"
+                className="inline-flex min-h-[44px] max-w-full items-center gap-3 break-all font-mono text-xs text-text transition-colors duration-fast hover:text-accent active:text-accent"
               >
-                <FiMail className="h-4 w-4 text-accent" aria-hidden="true" />
+                <FiMail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 {profile.email}
               </a>
             </li>
@@ -77,9 +77,9 @@ export default function Contact() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-3 font-mono text-xs text-text transition-colors duration-fast hover:text-accent"
+                className="inline-flex min-h-[44px] max-w-full items-center gap-3 break-words font-mono text-xs text-text transition-colors duration-fast hover:text-accent active:text-accent"
               >
-                <FiLinkedin className="h-4 w-4 text-accent" aria-hidden="true" />
+                <FiLinkedin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 LinkedIn (/in/ankitjhaa)
               </a>
             </li>
@@ -88,9 +88,9 @@ export default function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-3 font-mono text-xs text-text transition-colors duration-fast hover:text-accent"
+                className="inline-flex min-h-[44px] max-w-full items-center gap-3 break-words font-mono text-xs text-text transition-colors duration-fast hover:text-accent active:text-accent"
               >
-                <FiGithub className="h-4 w-4 text-accent" aria-hidden="true" />
+                <FiGithub className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                 GitHub (Ankitjha9732)
               </a>
             </li>
@@ -101,7 +101,7 @@ export default function Contact() {
               <a
                 href={profile.resumeUrl}
                 download="Ankit_Jha_Resume.pdf"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent active:border-accent active:text-accent"
               >
                 <FiDownload className="h-3.5 w-3.5" aria-hidden="true" />
                 Download resume

@@ -19,6 +19,7 @@ export default function HeroLayers({ containerRef, subscribePointer }) {
     const scrollEls = scrollLayerRefs.current.filter(Boolean)
     const cardEls = pointerCardRefs.current.filter(Boolean)
     if (!scrollEls.length || !cardEls.length || reduced) return
+    if (window.matchMedia('(max-width: 1023px)').matches) return
 
     const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches
     const isMobile = window.innerWidth < 768

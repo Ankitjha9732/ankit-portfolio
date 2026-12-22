@@ -151,6 +151,7 @@ export default function HeroScene({
   const reduced = useReducedMotion()
   const containerRef = useRef(null)
   const [inView, setInView] = useState(true)
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [colors, setColors] = useState(() => readSceneColors())
   const isDark = theme === 'dark'
 
@@ -179,6 +180,12 @@ export default function HeroScene({
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const onVisibilityChange = () => setPageVisible(!document.hidden)
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange)
+  }, [])
+
   return (
     <div
       ref={containerRef}
@@ -200,7 +207,7 @@ export default function HeroScene({
           subscribePointer={subscribePointer}
           scrollProgressRef={scrollProgressRef}
           subscribeScroll={subscribeScroll}
-          active={inView}
+          active={inView && pageVisible}
           reduced={reduced}
           isDark={isDark}
           colors={colors}

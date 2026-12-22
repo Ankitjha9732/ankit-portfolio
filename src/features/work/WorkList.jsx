@@ -16,27 +16,27 @@ function ProjectRow({ project, index, onHoverStart, onHoverEnd }) {
       onMouseLeave={onHoverEnd}
       onFocus={() => onHoverStart(project)}
       onBlur={onHoverEnd}
-      className="group grid min-h-[76px] grid-cols-1 items-center gap-3 border-b border-border py-6 transition-colors duration-fast hover:border-accent md:grid-cols-12 md:gap-6"
+      className="group grid min-h-[76px] grid-cols-1 items-center gap-3 border-b border-border py-6 transition-colors duration-fast hover:border-accent active:border-accent md:grid-cols-12 md:gap-6"
     >
-      <div className="flex items-center gap-4 transition-transform duration-fast group-hover:translate-x-2 md:col-span-5">
-        <span className="font-mono text-xs text-accent">{num}</span>
-        <div>
-          <h3 className="font-display text-2xl font-bold text-text transition-colors duration-fast group-hover:text-accent">
+      <div className="flex min-w-0 items-center gap-4 transition-transform duration-fast group-hover:translate-x-2 md:col-span-5">
+        <span className="shrink-0 font-mono text-xs text-accent">{num}</span>
+        <div className="min-w-0">
+          <h2 className="break-words font-display text-2xl font-bold text-text transition-colors duration-fast group-hover:text-accent group-active:text-accent">
             {project.title}
-          </h3>
-          <p className="font-mono text-xs text-muted">{project.badge}</p>
+          </h2>
+          <p className="break-words font-mono text-xs text-muted">{project.badge}</p>
         </div>
       </div>
 
       <p className="text-sm text-muted md:col-span-4">{project.tagline}</p>
 
-      <div className="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
-        <span className="rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:col-span-3 md:justify-end">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted">
           {project.status}
         </span>
-        <span className="font-mono text-xs text-muted">{project.year}</span>
+        <span className="shrink-0 font-mono text-xs text-muted">{project.year}</span>
         <FiArrowUpRight
-          className="h-4 w-4 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+          className="h-4 w-4 shrink-0 text-muted transition-transform duration-fast group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-active:-translate-y-0.5 group-active:translate-x-0.5 group-active:text-accent"
           aria-hidden="true"
         />
       </div>
@@ -94,7 +94,7 @@ export default function WorkList({ featured, alsoBuilt }) {
 
       {alsoBuilt.length > 0 && (
         <div className="mt-16">
-          <p className="kicker">Also built</p>
+          <h2 className="kicker">Also built</h2>
           <div className="mt-4 border-t border-border">
             {alsoBuilt.map((project, index) => (
               <ProjectRow

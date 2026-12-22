@@ -82,7 +82,7 @@ function StaticDotFallback({ isDesktop }) {
 export default function DotGridBackground({ subscribePointer }) {
   const { theme } = useTheme()
   const reduced = useReducedMotion()
-  const [webgl2] = useState(() => hasWebGL2())
+  const [webgl2] = useState(() => getIsDesktopPointer() && !reduced && hasWebGL2())
   const [desktopPointer, setDesktopPointer] = useState(() => getIsDesktopPointer())
   const [colors, setColors] = useState(() => readThemeHexColors())
   const [shouldIntro] = useState(() => {

@@ -13,13 +13,13 @@ export default function NextProject({ prevSlug, nextSlug }) {
       {prevProject ? (
         <Link
           to={`/work/${prevProject.slug}`}
-          className="group flex min-h-[88px] flex-col justify-between rounded-md border border-border bg-surface p-5 transition-colors duration-fast hover:border-accent"
+          className="group flex min-h-[88px] flex-col justify-between rounded-md border border-border bg-surface p-5 transition-colors duration-fast hover:border-accent active:border-accent"
         >
           <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
             <FiArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Previous project
           </span>
-          <span className="mt-2 font-display text-xl font-bold text-text group-hover:text-accent">
+          <span className="mt-2 break-words font-display text-xl font-bold text-text group-hover:text-accent group-active:text-accent">
             {prevProject.title}
           </span>
         </Link>
@@ -30,13 +30,13 @@ export default function NextProject({ prevSlug, nextSlug }) {
       {nextProject && (
         <Link
           to={`/work/${nextProject.slug}`}
-          className="group flex min-h-[88px] flex-col items-end justify-between rounded-md border border-border bg-surface p-5 text-right transition-colors duration-fast hover:border-accent"
+          className="group flex min-h-[88px] flex-col items-end justify-between rounded-md border border-border bg-surface p-5 text-right transition-colors duration-fast hover:border-accent active:border-accent"
         >
           <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
             Next project
             <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
-          <span className="mt-2 font-display text-xl font-bold text-text group-hover:text-accent">
+          <span className="mt-2 break-words font-display text-xl font-bold text-text group-hover:text-accent group-active:text-accent">
             {nextProject.title}
           </span>
         </Link>

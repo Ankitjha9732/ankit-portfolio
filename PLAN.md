@@ -32,7 +32,7 @@ Mark items `[x]` as they are completed. Stop and report after every phase.
 ## Phase 4 — Work
 - [ ] Work list with hover preview that follows the cursor (disabled on touch)
 - [ ] Case-study template (see `ARCHITECTURE.md`)
-- [ ] Project order: RepoReady → KashiED → Syllabus Tracker → RestroOrder (as "Also built")
+- [ ] Project order: RepoReady → English Sathi → KashiED → Syllabus Tracker → RestroOrder (as "Also built")
 - [ ] Next/previous project navigation at the end of each case study
 
 ## Phase 5 — About and Contact

@@ -52,10 +52,20 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Highlights to show: repo analysis, X-Ray view, interview practice, repositories page, landing page with a color-shifting background, glass navbar that changes on scroll, layered window-card product showcase, cream light theme, responsive from mobile to desktop.
 - Design decisions (true to my work): reactbits.dev-inspired landing; transparent-to-glass navbar; fully responsive layouts redesigned for phone.
 - Object idea: laptop or interview card
-- Links: live site not available yet (project is still in the building phase). Show a disabled "Live demo: coming soon" state, not a broken link. GitHub: TODO (add if the repo is public)
+- Links: live https://repoready-beryl.vercel.app · GitHub https://github.com/Ankitjha9732/REPOREADY
 - Gallery: TODO screenshots (landing, analysis, X-Ray, interview, repositories)
 
-## 2. KashiED — slug `kashied`
+## 2. English Sathi — slug `english-sathi`
+- Status: In development. Badge: "Personal project · Full-stack"
+- Tagline: Read, translate and practise English in one place.
+- Summary: A local-first English learning web app with a book reader (TXT and text-based PDF), an English–Hindi translation sidebar, and a practice hub with speaking, writing, flashcards, quizzes and conversation roleplay.
+- Role: Design and development (full-stack).
+- Stack: Next.js, React, TypeScript, Tailwind CSS, Python, FastAPI, SQLite.
+- Object idea: open book or translator
+- Links: live not available yet (omit the live button) · GitHub https://github.com/Ankitjha9732/English-Sathi
+- Gallery: TODO screenshots
+
+## 3. KashiED — slug `kashied`
 - Status: Prototype. Badge: "Client prototype · Showcase demo"
 - Tagline: International curriculum prep, skill courses and school partnerships on one website.
 - Summary: A website prototype built for an early-stage edtech startup's showcase. Students can choose IGCSE or IB and browse courses in a clean dashboard, or explore skill courses such as AI & ML, finance and public speaking. Schools can pick the IB or IGCSE association they want and send an enquiry. It is a frontend-only demo with sample content, designed to show the concept, the user flows and the look of the product.
@@ -72,7 +82,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Links: live https://kashied-frontend.vercel.app/ · GitHub: TODO (confirm client permission before linking publicly)
 - Gallery: TODO screenshots (landing, flow cards, dashboard, course page, enquiry page). Confirm client permission before publishing.
 
-## 3. Syllabus Tracker — slug `syllabus-tracker`
+## 4. Syllabus Tracker — slug `syllabus-tracker`
 - Status: Demo. Badge: "Personal project · Frontend"
 - Summary: A responsive syllabus and progress tracker with topic and subtopic status management, visual progress indicators, an interactive dashboard and an animated interface.
 - Role: Design and development.
@@ -81,7 +91,7 @@ IT Essentials · Website Development · PHP and MySQL Training · Claude Code in
 - Links: live https://syllabus-tracker-beta.vercel.app/ · GitHub https://github.com/Ankitjha9732/SYLLABUS-TRACKER
 - Gallery: TODO screenshots
 
-## 4. RestroOrder — slug `restroorder` (show under "Also built")
+## 5. RestroOrder — slug `restroorder` (show under "Also built")
 - Status: Demo. Badge: "Personal project · Full-stack"
 - Summary: A full-stack restaurant ordering platform with QR-based table ordering, digital menus, cart management and order placement. REST APIs with MongoDB persistence, real-time order updates through Socket.IO, and an admin interface for order management.
 - Role: Full-stack design and development.

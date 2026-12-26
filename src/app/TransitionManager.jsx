@@ -186,7 +186,7 @@ export default function TransitionManager({ children }) {
       )
 
     activeTlRef.current = tl
-  }, [location.pathname, location.search, reduced])
+  }, [location.hash, location.pathname, location.search, reduced])
 
   useEffect(() => {
     return () => {

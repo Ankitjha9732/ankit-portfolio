@@ -9,7 +9,7 @@ export default function Work() {
   useDocumentMeta({
     title: 'Work — Ankit Jha',
     description:
-      'Selected projects including RepoReady, KashiED, Syllabus Tracker, and RestroOrder.',
+      'Selected projects including RepoReady, English Sathi, KashiED, Syllabus Tracker, and RestroOrder.',
     path: '/work',
   })
 

@@ -46,12 +46,44 @@ export const projects = [
     ],
     gallery: [], // TODO: screenshots (landing, analysis, X-Ray, interview, repositories)
     links: {
-      live: null,
-      liveComingSoon: true,
-      github: null, // TODO: GitHub URL
+      live: 'https://repoready-beryl.vercel.app',
+      liveComingSoon: false,
+      github: 'https://github.com/Ankitjha9732/REPOREADY',
     },
     alsoBuilt: false,
     prev: 'restroorder',
+    next: 'english-sathi',
+  },
+  {
+    slug: 'english-sathi',
+    title: 'English Sathi',
+    year: '2026',
+    status: 'In development',
+    badge: 'Personal project · Full-stack',
+    tagline: 'Read, translate and practise English in one place.',
+    summary:
+      'A local-first English learning web app with a book reader (TXT and text-based PDF), an English–Hindi translation sidebar, and a practice hub with speaking, writing, flashcards, quizzes and conversation roleplay.',
+    role: 'Design and development (full-stack)',
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Python',
+      'FastAPI',
+      'SQLite',
+    ],
+    object: {
+      image: null,
+      label: 'Open book & translator',
+    },
+    gallery: [],
+    links: {
+      live: null,
+      github: 'https://github.com/Ankitjha9732/English-Sathi',
+    },
+    alsoBuilt: false,
+    prev: 'repoready',
     next: 'kashied',
   },
   {
@@ -113,7 +145,7 @@ export const projects = [
       github: null, // TODO: GitHub URL
     },
     alsoBuilt: false,
-    prev: 'repoready',
+    prev: 'english-sathi',
     next: 'syllabus-tracker',
   },
   {

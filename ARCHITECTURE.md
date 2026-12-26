@@ -44,9 +44,9 @@ public/
 ## Routing
 | Path | Page | Notes |
 |---|---|---|
-| `/` | Home | hero, selected work (3 projects), short about, contact CTA |
+| `/` | Home | hero, selected work (4 projects), short about, contact CTA |
 | `/work` | Work | full list, hover preview |
-| `/work/:slug` | CaseStudy | slugs: `repoready`, `kashied`, `syllabus-tracker`, `restroorder` |
+| `/work/:slug` | CaseStudy | slugs: `repoready`, `english-sathi`, `kashied`, `syllabus-tracker`, `restroorder` |
 | `/about` | About | story, skills, education, journey |
 | `/contact` | Contact | form, email, LinkedIn |
 | `*` | NotFound | link back home |

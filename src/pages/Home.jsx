@@ -253,7 +253,7 @@ export default function Home() {
               <p
                 data-hero-kicker
                 data-hero-fade
-                className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent sm:text-sm"
+                className="kicker text-xs sm:text-sm"
               >
                 {profile.title} &bull; MERN Stack &amp; React Specialist
               </p>
@@ -267,7 +267,7 @@ export default function Home() {
               className="mt-5 max-w-xl text-base font-normal leading-relaxed text-muted sm:text-lg"
             />
 
-            <p data-hero-fade className="mt-3 font-mono text-xs tracking-wide text-text-muted">
+            <p data-hero-fade className="mt-3 text-xs tracking-wide text-text-muted">
               Based in {profile.location} &middot; {profile.currentRole}
             </p>
 

@@ -220,91 +220,16 @@ export default function Home() {
       <section
         ref={heroRef}
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-28 pt-20 md:py-32 lg:py-36"
+        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-32 pt-16 md:py-32 lg:py-36"
       >
         <DotGridBackground subscribePointer={subscribePointer} />
         <HeroLayers containerRef={heroRef} subscribePointer={subscribePointer} />
 
         <div
           data-hero-content
-          className="container-port relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
+          className="container-port relative z-10 grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16"
         >
-          {/* Left Column: Editorial Typography & Actions */}
-          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-            <div
-              data-hero-badge
-              data-hero-fade
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 shadow-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-              <span className="font-mono text-xs font-medium tracking-wide text-text">{profile.status}</span>
-            </div>
-
-            <SplitReveal
-              as="h1"
-              id="hero-heading"
-              text={profile.name}
-              data-hero-fade
-              className="mt-6 font-display font-bold tracking-tight text-text"
-              style={{ fontSize: 'clamp(3rem, 6.5vw, 5.25rem)', lineHeight: '0.96' }}
-            />
-
-            <div className="mt-3.5 overflow-hidden">
-              <p
-                data-hero-kicker
-                data-hero-fade
-                className="kicker text-xs sm:text-sm"
-              >
-                {profile.title} &bull; MERN Stack &amp; React Specialist
-              </p>
-            </div>
-
-            <SplitReveal
-              as="p"
-              text={profile.positioning}
-              data-hero-positioning
-              data-hero-fade
-              className="mt-5 max-w-xl text-base font-normal leading-relaxed text-muted sm:text-lg"
-            />
-
-            <p data-hero-fade className="mt-3 text-xs tracking-wide text-text-muted">
-              Based in {profile.location} &middot; {profile.currentRole}
-            </p>
-
-            <div
-              data-hero-actions
-              data-hero-fade
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
-            >
-              <Magnetic strength={0.25}>
-                <Link
-                  to="/work"
-                  className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full bg-accent px-7 font-mono text-xs font-semibold uppercase tracking-wider text-surface shadow-md transition-all duration-fast hover:opacity-95 hover:shadow-lg"
-                >
-                  View My Work
-                </Link>
-              </Magnetic>
-
-              <Magnetic strength={0.2}>
-                <a
-                  href={profile.resumeUrl}
-                  download="Ankit_Jha_Resume.pdf"
-                  className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full border border-border bg-surface px-7 font-mono text-xs font-semibold uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
-                >
-                  Download Resume
-                </a>
-              </Magnetic>
-
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex h-12 min-h-[48px] items-center px-4 font-mono text-xs font-medium uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
-              >
-                Email
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: High-End Portrait with DitherVeil */}
+          {/* Right Column on Desktop, First on Mobile: Portrait with DitherVeil */}
           <div
             role="img"
             aria-label={profile.name}
@@ -312,7 +237,7 @@ export default function Home() {
             data-hero-fade
             className="order-first flex justify-center lg:order-last lg:col-span-5 lg:justify-end"
           >
-            <div className="relative aspect-[876/969] w-[260px] sm:w-[320px] lg:w-full lg:max-w-[420px]">
+            <div className="relative aspect-[876/969] w-[210px] sm:w-[280px] lg:w-full lg:max-w-[420px]">
               {webglReady ? (
                 <DitherVeil src="/portrait-cutout.webp" brightness={0.22} />
               ) : (
@@ -323,6 +248,81 @@ export default function Home() {
                   decoding="async"
                 />
               )}
+            </div>
+          </div>
+
+          {/* Left Column on Desktop, Second on Mobile: Editorial Typography & Actions */}
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+            <div
+              data-hero-badge
+              data-hero-fade
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 shadow-sm sm:px-4 sm:py-1.5"
+            >
+              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+              <span className="text-[11px] font-medium tracking-wide text-text sm:text-xs">{profile.status}</span>
+            </div>
+
+            <SplitReveal
+              as="h1"
+              id="hero-heading"
+              text={profile.name}
+              data-hero-fade
+              className="mt-4 sm:mt-6 font-display font-bold tracking-tight text-text"
+              style={{ fontSize: 'clamp(2.5rem, 7.5vw, 5.25rem)', lineHeight: '0.96' }}
+            />
+
+            <div className="mt-3 overflow-hidden">
+              <p
+                data-hero-kicker
+                data-hero-fade
+                className="kicker text-[11px] sm:text-xs tracking-[0.14em]"
+              >
+                {profile.title} &bull; MERN Stack &amp; React Specialist
+              </p>
+            </div>
+
+            <SplitReveal
+              as="p"
+              text={profile.positioning}
+              data-hero-positioning
+              data-hero-fade
+              className="mt-4 sm:mt-5 max-w-xl text-sm font-normal leading-relaxed text-muted sm:text-lg"
+            />
+
+            <p data-hero-fade className="mt-2.5 sm:mt-3 text-xs tracking-wide text-text-muted">
+              Based in {profile.location} &middot; {profile.currentRole}
+            </p>
+
+            <div
+              data-hero-actions
+              data-hero-fade
+              className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            >
+              <Magnetic strength={0.25}>
+                <Link
+                  to="/work"
+                  className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center justify-center rounded-full bg-accent px-6 sm:px-7 text-xs font-semibold uppercase tracking-wider text-surface shadow-md transition-all duration-fast hover:opacity-95 hover:shadow-lg"
+                >
+                  View My Work
+                </Link>
+              </Magnetic>
+
+              <Magnetic strength={0.2}>
+                <a
+                  href={profile.resumeUrl}
+                  download="Ankit_Jha_Resume.pdf"
+                  className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center justify-center rounded-full border border-border bg-surface px-6 sm:px-7 text-xs font-semibold uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                >
+                  Download Resume
+                </a>
+              </Magnetic>
+
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center px-3 sm:px-4 text-xs font-medium uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
+              >
+                Email
+              </a>
             </div>
           </div>
         </div>

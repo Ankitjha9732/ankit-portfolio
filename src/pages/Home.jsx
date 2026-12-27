@@ -1,21 +1,18 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, MOTION_EASE } from '../lib/gsap'
 import { onSystemReady } from '../lib/systemStart'
-import { useGraphicQuality, useReducedMotion } from '../hooks/useResponsive'
+import { useReducedMotion } from '../hooks/useResponsive'
 import { useHeroPointer } from '../hooks/useHeroPointer'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import ErrorBoundary from '../components/layout/ErrorBoundary'
 import Magnetic from '../components/shared/Magnetic'
 import SplitReveal from '../components/shared/SplitReveal'
 import DotGridBackground from '../components/shared/DotGrid/DotGridBackground'
+import DitherVeil from '../components/shared/DitherVeil/DitherVeil'
 import HeroLayers from '../features/hero/HeroLayers'
-import HeroFallback from '../features/hero/HeroFallback'
 import ProjectCard from '../features/work/ProjectCard'
 import { featuredProjects } from '../data/projects'
 import { profile } from '../data/profile'
-
-const HeroScene = lazy(() => import('../features/hero/HeroScene'))
 
 function hasWebGL() {
   try {
@@ -35,10 +32,7 @@ export default function Home() {
 
   const heroRef = useRef(null)
   const pageRef = useRef(null)
-  const scrollProgressRef = useRef(0)
-  const scrollSubscribersRef = useRef(new Set())
 
-  const quality = useGraphicQuality()
   const reduced = useReducedMotion()
   const [webglReady] = useState(() => hasWebGL())
   const [desktopPointer, setDesktopPointer] = useState(() => {
@@ -64,17 +58,8 @@ export default function Home() {
     return () => window.removeEventListener('resize', update)
   }, [])
 
-  const subscribeScroll = useCallback((listener) => {
-    scrollSubscribersRef.current.add(listener)
-    return () => {
-      scrollSubscribersRef.current.delete(listener)
-    }
-  }, [])
-
   const enablePointer = !reduced && desktopPointer
-  const { pointerRef, subscribePointer } = useHeroPointer(heroRef, enablePointer)
-
-  const show3D = quality === 'high' && !reduced && webglReady
+  const { subscribePointer } = useHeroPointer(heroRef, enablePointer)
 
   useEffect(() => {
     const el = heroRef.current
@@ -183,10 +168,6 @@ export default function Home() {
                 start: 'top top',
                 end: 'bottom top',
                 scrub: 0.6,
-                onUpdate: (self) => {
-                  scrollProgressRef.current = self.progress
-                  scrollSubscribersRef.current.forEach((fn) => fn(self.progress))
-                },
               },
             })
           }
@@ -239,54 +220,24 @@ export default function Home() {
       <section
         ref={heroRef}
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-28 pt-16 md:py-24"
+        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-28 pt-20 md:py-32 lg:py-36"
       >
         <DotGridBackground subscribePointer={subscribePointer} />
         <HeroLayers containerRef={heroRef} subscribePointer={subscribePointer} />
 
-        {show3D && (
-          <div
-            data-hero-visual
-            data-hero-fade
-            className="pointer-events-none absolute bottom-[15%] right-[6%] z-[1] hidden w-[210px] lg:block xl:w-[230px]"
-          >
-            <ErrorBoundary>
-              <Suspense fallback={null}>
-                <HeroScene
-                  pointerRef={pointerRef}
-                  subscribePointer={subscribePointer}
-                  scrollProgressRef={scrollProgressRef}
-                  subscribeScroll={subscribeScroll}
-                />
-              </Suspense>
-            </ErrorBoundary>
-          </div>
-        )}
-
         <div
           data-hero-content
-          className="container-port relative z-10 flex flex-col items-center text-center"
+          className="container-port relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-16"
         >
-          <div className="flex max-w-2xl flex-col items-center">
-            <img
-              src={profile.avatarUrl}
-              alt={profile.name}
-              width={72}
-              height={72}
-              decoding="async"
-              fetchPriority="high"
-              data-hero-badge
-              data-hero-fade
-              className="h-[72px] w-[72px] rounded-full border border-border object-cover shadow-md"
-            />
-
+          {/* Left Column: Editorial Typography & Actions */}
+          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
             <div
               data-hero-badge
               data-hero-fade
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 shadow-sm"
             >
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              <span className="font-mono text-xs text-text">{profile.status}</span>
+              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium tracking-wide text-text">{profile.status}</span>
             </div>
 
             <SplitReveal
@@ -294,17 +245,17 @@ export default function Home() {
               id="hero-heading"
               text={profile.name}
               data-hero-fade
-              className="mt-5 font-display font-bold leading-[0.98] tracking-tight text-text"
-              style={{ fontSize: 'clamp(2.75rem, 6vw, 4.75rem)' }}
+              className="mt-6 font-display font-bold tracking-tight text-text"
+              style={{ fontSize: 'clamp(3rem, 6.5vw, 5.25rem)', lineHeight: '0.96' }}
             />
 
-            <div className="mt-4 overflow-hidden">
+            <div className="mt-3.5 overflow-hidden">
               <p
                 data-hero-kicker
                 data-hero-fade
-                className="font-mono text-xs uppercase tracking-wider text-accent sm:text-sm"
+                className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent sm:text-sm"
               >
-                {profile.title}
+                {profile.title} &bull; MERN Stack &amp; React Specialist
               </p>
             </div>
 
@@ -313,20 +264,24 @@ export default function Home() {
               text={profile.positioning}
               data-hero-positioning
               data-hero-fade
-              className="mt-4 max-w-xl text-base leading-relaxed text-text sm:text-lg"
+              className="mt-5 max-w-xl text-base font-normal leading-relaxed text-muted sm:text-lg"
             />
 
-            <p data-hero-fade className="mt-2.5 max-w-lg text-sm text-muted">
-              Based in {profile.location} · {profile.currentRole}
+            <p data-hero-fade className="mt-3 font-mono text-xs tracking-wide text-text-muted">
+              Based in {profile.location} &middot; {profile.currentRole}
             </p>
 
-            <div data-hero-actions data-hero-fade className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div
+              data-hero-actions
+              data-hero-fade
+              className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
+            >
               <Magnetic strength={0.25}>
                 <Link
                   to="/work"
-                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full bg-accent px-6 font-mono text-xs uppercase tracking-wider text-surface transition-opacity duration-fast hover:opacity-90"
+                  className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full bg-accent px-7 font-mono text-xs font-semibold uppercase tracking-wider text-surface shadow-md transition-all duration-fast hover:opacity-95 hover:shadow-lg"
                 >
-                  View work
+                  View My Work
                 </Link>
               </Magnetic>
 
@@ -334,30 +289,46 @@ export default function Home() {
                 <a
                   href={profile.resumeUrl}
                   download="Ankit_Jha_Resume.pdf"
-                  className="inline-flex h-11 min-h-[44px] items-center justify-center rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                  className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full border border-border bg-surface px-7 font-mono text-xs font-semibold uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
                 >
-                  Download resume
+                  Download Resume
                 </a>
               </Magnetic>
 
               <a
                 href={`mailto:${profile.email}`}
-                className="inline-flex h-11 min-h-[44px] items-center px-3 font-mono text-xs uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
+                className="inline-flex h-12 min-h-[48px] items-center px-4 font-mono text-xs font-medium uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
               >
                 Email
               </a>
             </div>
+          </div>
 
-            {!show3D && (
-              <div data-hero-visual data-hero-fade className="mt-10 flex justify-center lg:hidden">
-                <HeroFallback />
-              </div>
-            )}
+          {/* Right Column: High-End Portrait with DitherVeil */}
+          <div
+            role="img"
+            aria-label={profile.name}
+            data-hero-visual
+            data-hero-fade
+            className="order-first flex justify-center lg:order-last lg:col-span-5 lg:justify-end"
+          >
+            <div className="relative aspect-[876/969] w-[260px] sm:w-[320px] lg:w-full lg:max-w-[420px]">
+              {webglReady ? (
+                <DitherVeil src="/portrait-cutout.webp" brightness={0.22} />
+              ) : (
+                <img
+                  src="/portrait-cutout.webp"
+                  alt={profile.name}
+                  className="h-full w-full object-contain"
+                  decoding="async"
+                />
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="selected-work-heading" className="border-t border-border py-20">
+      <section aria-labelledby="selected-work-heading" className="border-t border-border py-24 md:py-32">
         <div className="container-port">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

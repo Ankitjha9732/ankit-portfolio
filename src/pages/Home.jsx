@@ -185,33 +185,33 @@ export default function Home() {
             />
           </div>
 
-          <div className="relative z-20 px-5 pb-10 pt-[calc(40svh+88px)] sm:px-8 sm:pt-[calc(43svh+88px)] lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid lg:grid-cols-2 lg:items-end lg:gap-12 lg:px-12 lg:pb-12 lg:pt-0 xl:px-16">
-            <div className="max-w-[460px] lg:max-w-[29vw]">
+          <div className="relative z-20 px-5 pb-10 pt-[calc(40svh+88px)] sm:px-8 sm:pt-[calc(43svh+88px)] lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:items-start lg:gap-12 lg:px-12 lg:pb-12 lg:pt-28 xl:px-16">
+            <div className="mx-auto max-w-[460px] text-center sm:mx-0 sm:text-left lg:max-w-[29vw] lg:self-center lg:translate-x-[clamp(4.25rem,calc(30vw_-_14.875rem),10.25rem)] 2xl:translate-x-[calc(13.125vw_-_25px)]">
               <SplitReveal
                 as="h1"
                 id="hero-heading"
                 text="Ankit Jha builds modern digital experiences."
                 data-hero-fade
-                className="max-w-[600px] text-left font-display text-[clamp(30px,8vw,40px)] font-bold leading-[1.08] tracking-[-0.04em] text-[#111111] sm:text-[clamp(2rem,3.2vw,4rem)] sm:leading-[0.98] lg:max-w-[29vw]"
+                className="max-w-[600px] text-center font-display text-[clamp(30px,8vw,40px)] font-bold leading-[1.08] tracking-[-0.04em] text-[#111111] sm:text-left sm:text-[clamp(2rem,3.2vw,4rem)] sm:leading-[0.98] lg:max-w-[29vw]"
               />
             </div>
 
             <div
               data-hero-actions
               data-hero-fade
-              className="mt-3 max-w-[390px] text-left sm:mt-5 lg:mt-0 lg:max-w-[24vw] lg:justify-self-end"
+              className="mx-auto mt-3 max-w-[390px] text-center sm:mx-0 sm:mt-5 sm:text-left lg:mt-0 lg:max-w-[24vw] lg:justify-self-end lg:self-end"
             >
               <p className="text-base leading-[1.55] text-[#555555]">
                 I'm a frontend and MERN stack developer building responsive, interactive web
                 applications with React, Node.js and MongoDB.
               </p>
               <Magnetic strength={0.18}>
-                <a
-                  href={`mailto:${profile.email}`}
+                <Link
+                  to="/work"
                   className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-semibold text-white shadow-sm transition-transform duration-fast hover:-translate-y-0.5 sm:mt-4"
                 >
-                  Email Me
-                </a>
+                  Work
+                </Link>
               </Magnetic>
             </div>
           </div>

@@ -200,7 +200,7 @@ export const projects = [
       'Socket.IO',
     ],
     object: {
-      image: '/PROJECTS%20IMG/project%201%20img.webp',
+      image: null,
       label: 'QR table tent',
     },
     gallery: [], // TODO: screenshots (menu, cart, admin orders)

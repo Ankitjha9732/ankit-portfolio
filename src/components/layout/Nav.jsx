@@ -15,6 +15,15 @@ export default function Nav() {
   const navRef = useRef(null)
   const menuButtonRef = useRef(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 8)
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -50,7 +59,11 @@ export default function Nav() {
   return (
     <header
       ref={navRef}
-      className="fixed inset-x-0 top-0 z-[70]"
+      className={`fixed inset-x-0 top-0 z-[70] border-b transition-all duration-300 motion-reduce:transition-none ${
+        isScrolled
+          ? 'border-black/5 bg-white/75 shadow-sm backdrop-blur-xl'
+          : 'border-transparent bg-transparent shadow-none backdrop-blur-0'
+      }`}
     >
       <nav
         aria-label="Primary"

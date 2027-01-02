@@ -1,27 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap, MOTION_EASE } from '../lib/gsap'
 import { onSystemReady } from '../lib/systemStart'
 import { useReducedMotion } from '../hooks/useResponsive'
-import { useHeroPointer } from '../hooks/useHeroPointer'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import Magnetic from '../components/shared/Magnetic'
 import SplitReveal from '../components/shared/SplitReveal'
-import DotGridBackground from '../components/shared/DotGrid/DotGridBackground'
-import DitherVeil from '../components/shared/DitherVeil/DitherVeil'
-import HeroLayers from '../features/hero/HeroLayers'
 import ProjectCard from '../features/work/ProjectCard'
 import { featuredProjects } from '../data/projects'
 import { profile } from '../data/profile'
-
-function hasWebGL() {
-  try {
-    const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
-  } catch {
-    return false
-  }
-}
 
 export default function Home() {
   useDocumentMeta({
@@ -34,32 +21,6 @@ export default function Home() {
   const pageRef = useRef(null)
 
   const reduced = useReducedMotion()
-  const [webglReady] = useState(() => hasWebGL())
-  const [desktopPointer, setDesktopPointer] = useState(() => {
-    if (typeof window === 'undefined') return false
-    try {
-      return (
-        window.innerWidth >= 768 &&
-        !window.matchMedia('(hover: none), (pointer: coarse)').matches
-      )
-    } catch {
-      return false
-    }
-  })
-
-  useEffect(() => {
-    const update = () => {
-      setDesktopPointer(
-        window.innerWidth >= 768 &&
-          !window.matchMedia('(hover: none), (pointer: coarse)').matches,
-      )
-    }
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [])
-
-  const enablePointer = !reduced && desktopPointer
-  const { subscribePointer } = useHeroPointer(heroRef, enablePointer)
 
   useEffect(() => {
     const el = heroRef.current
@@ -81,21 +42,12 @@ export default function Home() {
           }
 
           const tl = gsap.timeline({ defaults: { ease: MOTION_EASE.out } })
-          const badges = el.querySelectorAll('[data-hero-badge]')
           const layers = el.querySelectorAll('[data-hero-layer]')
           const titleItems = el.querySelectorAll('#hero-heading [data-split-item]')
           const kicker = el.querySelector('[data-hero-kicker]')
           const positioningItems = el.querySelectorAll('[data-hero-positioning] [data-split-item]')
           const actions = el.querySelector('[data-hero-actions]')
           const visual = el.querySelector('[data-hero-visual]')
-
-          if (badges.length) {
-            tl.from(
-              badges,
-              { opacity: 0, y: 14, duration: 0.55, stagger: 0.06, clearProps: 'transform,opacity' },
-              0,
-            )
-          }
 
           if (layers.length) {
             tl.from(
@@ -152,24 +104,9 @@ export default function Home() {
           if (visual) {
             tl.from(
               visual,
-              { opacity: 0, y: 20, scale: 0.96, duration: 0.75, clearProps: 'transform,opacity,scale' },
+              { opacity: 0, y: 20, scale: 0.96, duration: 0.75, clearProps: 'transform,opacity' },
               0.22,
             )
-          }
-
-          const heroContent = el.querySelector('[data-hero-content]')
-          if (heroContent) {
-            gsap.to(heroContent, {
-              y: -40,
-              opacity: 0.86,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: 0.6,
-              },
-            })
           }
 
           const workCards = page.querySelectorAll('[data-home-work-card]')
@@ -220,109 +157,62 @@ export default function Home() {
       <section
         ref={heroRef}
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pb-32 pt-16 md:py-32 lg:py-36"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-[#E5E5E5]"
       >
-        <DotGridBackground subscribePointer={subscribePointer} />
-        <HeroLayers containerRef={heroRef} subscribePointer={subscribePointer} />
-
         <div
           data-hero-content
-          className="container-port relative z-10 grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16"
+          className="relative min-h-[100svh] w-full overflow-hidden"
         >
-          {/* Right Column on Desktop, First on Mobile: Portrait with DitherVeil */}
           <div
             role="img"
             aria-label={profile.name}
             data-hero-visual
             data-hero-fade
-            className="order-first flex justify-center lg:order-last lg:col-span-5 lg:justify-end"
+            className="pointer-events-none absolute left-1/2 top-[72px] z-10 h-[40svh] w-[min(88vw,440px)] -translate-x-1/2 sm:h-[43svh] lg:bottom-0 lg:top-auto lg:h-[94%] lg:w-[min(42vw,760px)]"
           >
-            <div className="relative aspect-[876/969] w-[210px] sm:w-[280px] lg:w-full lg:max-w-[420px]">
-              {webglReady ? (
-                <DitherVeil src="/portrait-cutout.webp" brightness={0.22} />
-              ) : (
-                <img
-                  src="/portrait-cutout.webp"
-                  alt={profile.name}
-                  className="h-full w-full object-contain"
-                  decoding="async"
-                />
-              )}
-            </div>
+            <img
+              src="/hero-model.webp"
+              alt={`${profile.name}, ${profile.title}`}
+              width={659}
+              height={754}
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-contain object-bottom"
+              style={{
+                maskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
+              }}
+            />
           </div>
 
-          {/* Left Column on Desktop, Second on Mobile: Editorial Typography & Actions */}
-          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-            <div
-              data-hero-badge
-              data-hero-fade
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 shadow-sm sm:px-4 sm:py-1.5"
-            >
-              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-              <span className="text-[11px] font-medium tracking-wide text-text sm:text-xs">{profile.status}</span>
-            </div>
-
-            <SplitReveal
-              as="h1"
-              id="hero-heading"
-              text={profile.name}
-              data-hero-fade
-              className="mt-4 sm:mt-6 font-display font-bold tracking-tight text-text"
-              style={{ fontSize: 'clamp(2.5rem, 7.5vw, 5.25rem)', lineHeight: '0.96' }}
-            />
-
-            <div className="mt-3 overflow-hidden">
-              <p
-                data-hero-kicker
+          <div className="relative z-20 px-5 pb-10 pt-[calc(40svh+88px)] sm:px-8 sm:pt-[calc(43svh+88px)] lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid lg:grid-cols-2 lg:items-end lg:gap-12 lg:px-12 lg:pb-12 lg:pt-0 xl:px-16">
+            <div className="max-w-[460px] lg:max-w-[29vw]">
+              <SplitReveal
+                as="h1"
+                id="hero-heading"
+                text="Ankit Jha builds modern digital experiences."
                 data-hero-fade
-                className="kicker text-[11px] sm:text-xs tracking-[0.14em]"
-              >
-                {profile.title} &bull; MERN Stack &amp; React Specialist
-              </p>
+                className="max-w-[600px] text-left font-display text-[clamp(30px,8vw,40px)] font-bold leading-[1.08] tracking-[-0.04em] text-[#111111] sm:text-[clamp(2rem,3.2vw,4rem)] sm:leading-[0.98] lg:max-w-[29vw]"
+              />
             </div>
-
-            <SplitReveal
-              as="p"
-              text={profile.positioning}
-              data-hero-positioning
-              data-hero-fade
-              className="mt-4 sm:mt-5 max-w-xl text-sm font-normal leading-relaxed text-muted sm:text-lg"
-            />
-
-            <p data-hero-fade className="mt-2.5 sm:mt-3 text-xs tracking-wide text-text-muted">
-              Based in {profile.location} &middot; {profile.currentRole}
-            </p>
 
             <div
               data-hero-actions
               data-hero-fade
-              className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+              className="mt-3 max-w-[390px] text-left sm:mt-5 lg:mt-0 lg:max-w-[24vw] lg:justify-self-end"
             >
-              <Magnetic strength={0.25}>
-                <Link
-                  to="/work"
-                  className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center justify-center rounded-full bg-accent px-6 sm:px-7 text-xs font-semibold uppercase tracking-wider text-surface shadow-md transition-all duration-fast hover:opacity-95 hover:shadow-lg"
-                >
-                  View My Work
-                </Link>
-              </Magnetic>
-
-              <Magnetic strength={0.2}>
+              <p className="text-base leading-[1.55] text-[#555555]">
+                I'm a frontend and MERN stack developer building responsive, interactive web
+                applications with React, Node.js and MongoDB.
+              </p>
+              <Magnetic strength={0.18}>
                 <a
-                  href={profile.resumeUrl}
-                  download="Ankit_Jha_Resume.pdf"
-                  className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center justify-center rounded-full border border-border bg-surface px-6 sm:px-7 text-xs font-semibold uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                  href={`mailto:${profile.email}`}
+                  className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#111111] px-6 text-sm font-semibold text-white shadow-sm transition-transform duration-fast hover:-translate-y-0.5 sm:mt-4"
                 >
-                  Download Resume
+                  Email Me
                 </a>
               </Magnetic>
-
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex h-11 sm:h-12 min-h-[44px] sm:min-h-[48px] items-center px-3 sm:px-4 text-xs font-medium uppercase tracking-wider text-muted transition-colors duration-fast hover:text-text"
-              >
-                Email
-              </a>
             </div>
           </div>
         </div>

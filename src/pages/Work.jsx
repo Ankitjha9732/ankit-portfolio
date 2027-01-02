@@ -39,27 +39,30 @@ export default function Work() {
   }, [reduced])
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="work-heading"
-      className="container-port py-16 md:py-24"
-    >
-      <header className="mb-12 max-w-2xl">
-        <p data-work-reveal className="kicker">Selected Work</p>
-        <h1
-          id="work-heading"
-          data-work-reveal
-          className="mt-3 font-display font-bold leading-tight text-text"
-          style={{ fontSize: 'var(--text-h1)' }}
-        >
-          Projects
-        </h1>
-        <p data-work-reveal className="mt-4 text-base text-muted sm:text-lg">
-          Full-stack MERN applications, AI-powered developer tools, and frontend product prototypes.
-        </p>
+    <div ref={sectionRef}>
+      <header
+        aria-labelledby="work-heading"
+        className="bg-[#E5E5E5] px-5 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16 lg:px-12 lg:pt-36 xl:px-16"
+      >
+        <div className="container-port">
+          <p data-work-reveal className="kicker">Selected Work</p>
+          <h1
+            id="work-heading"
+            data-work-reveal
+            className="mt-3 font-display font-bold leading-tight text-text"
+            style={{ fontSize: 'var(--text-h1)' }}
+          >
+            Projects
+          </h1>
+          <p data-work-reveal className="mt-4 max-w-2xl text-base text-muted sm:text-lg">
+            Full-stack MERN applications, AI-powered developer tools, and frontend product prototypes.
+          </p>
+        </div>
       </header>
 
-      <WorkList featured={featuredProjects} alsoBuilt={alsoBuiltProjects} />
-    </section>
+      <section aria-label="Project list" className="container-port py-14 md:py-20">
+        <WorkList featured={featuredProjects} alsoBuilt={alsoBuiltProjects} />
+      </section>
+    </div>
   )
 }

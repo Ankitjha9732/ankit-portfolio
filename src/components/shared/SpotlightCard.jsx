@@ -1,6 +1,5 @@
 /* Adapted from React Bits SpotlightCard-JS-TW (https://reactbits.dev) — restyled with project CSS tokens. */
 import { useEffect, useRef } from 'react'
-import { useTheme } from '../../hooks/useTheme'
 
 export default function SpotlightCard({
   children,
@@ -8,7 +7,6 @@ export default function SpotlightCard({
   spotlightSize = 240,
   ...rest
 }) {
-  const { theme } = useTheme()
   const rootRef = useRef(null)
   const glowRef = useRef(null)
 
@@ -25,9 +23,8 @@ export default function SpotlightCard({
       const rect = root.getBoundingClientRect()
       const x = e.clientX - rect.left
       const y = e.clientY - rect.top
-      const alpha = theme === 'light' ? 0.1 : 0.16
       glow.style.opacity = '1'
-      glow.style.background = `radial-gradient(circle ${spotlightSize}px at ${x}px ${y}px, rgba(var(--accent-rgb), ${alpha}), transparent 70%)`
+      glow.style.background = `radial-gradient(circle ${spotlightSize}px at ${x}px ${y}px, rgba(var(--accent-rgb), 0.1), transparent 70%)`
     }
 
     const onLeave = () => {
@@ -41,7 +38,7 @@ export default function SpotlightCard({
       root.removeEventListener('pointermove', onMove)
       root.removeEventListener('pointerleave', onLeave)
     }
-  }, [spotlightSize, theme])
+  }, [spotlightSize])
 
   return (
     <div

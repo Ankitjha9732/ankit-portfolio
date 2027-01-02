@@ -11,10 +11,16 @@ export default function About() {
     path: '/about',
   })
   return (
-    <div className="container-port py-16 md:py-24">
-      <Story />
-      <SkillsCluster />
-      <Timeline />
+    <div>
+      <div className="bg-[#E5E5E5] px-5 pt-24 sm:px-8 sm:pt-28 sm:pb-2 lg:px-12 lg:pt-36 xl:px-16">
+        <div className="container-port">
+          <Story />
+        </div>
+      </div>
+      <div className="container-port">
+        <SkillsCluster />
+        <Timeline />
+      </div>
     </div>
   )
 }

@@ -1,12 +1,10 @@
 import { useMemo } from 'react'
 import { projects } from '../../data/projects'
 import { profile } from '../../data/profile'
-import { useTheme } from '../../hooks/useTheme'
 import { useTransitionNavigate } from '../../hooks/useTransitionNavigate'
 
 export function useCommands(onExecuted) {
   const navigate = useTransitionNavigate()
-  const { theme, toggleTheme } = useTheme()
 
   return useMemo(() => {
     const run = (fn) => () => {
@@ -74,16 +72,8 @@ export function useCommands(onExecuted) {
           window.open(profile.github, '_blank', 'noopener,noreferrer')
         }),
       },
-      {
-        id: 'action-theme',
-        group: 'Actions',
-        label: `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`,
-        meta: 'Theme',
-        keywords: 'dark light mode appearance',
-        run: run(toggleTheme),
-      },
     ]
 
     return [...pageCommands, ...projectCommands, ...actionCommands]
-  }, [navigate, onExecuted, theme, toggleTheme])
+  }, [navigate, onExecuted])
 }

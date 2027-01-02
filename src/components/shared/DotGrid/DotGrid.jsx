@@ -119,8 +119,8 @@ const compile = (gl, type, source) => {
 const DotGrid = ({
   dotSize = 5,
   gap = 18,
-  baseColor = '#3a3446',
-  activeColor = '#ffffff',
+  baseColor = '#555555',
+  activeColor = '#111111',
   proximity = 140,
   strength = 1,
   bounce = 0.6,

@@ -162,7 +162,7 @@ export default function Story() {
               cardRefs.current[idx] = el
             }}
             style={{ transform: `rotate(${item.rotate}deg)` }}
-            className="rounded-md border border-border bg-surface p-5 shadow-md will-change-transform"
+            className="rounded-md border border-border bg-surface p-5 shadow-sm will-change-transform"
           >
             <p className="font-mono text-[10px] uppercase tracking-wider text-accent">
               {item.label}

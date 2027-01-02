@@ -41,13 +41,9 @@ export default function Contact() {
   }, [reduced])
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="contact-heading"
-      className="container-port py-16 md:py-24"
-    >
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <section ref={sectionRef} aria-labelledby="contact-heading">
+      <header className="bg-[#E5E5E5] px-5 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-14 lg:px-12 lg:pt-36 xl:px-16">
+        <div className="container-port">
           <p data-contact-reveal className="kicker">Contact</p>
           <h1
             id="contact-heading"
@@ -57,11 +53,16 @@ export default function Contact() {
           >
             Get in touch
           </h1>
-          <p data-contact-reveal className="mt-4 text-base leading-relaxed text-muted">
+          <p data-contact-reveal className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             {profile.status}. Reach out for full-stack or frontend developer roles, or send a note
             about a product you are building.
           </p>
+        </div>
+      </header>
 
+      <div className="container-port grid gap-12 py-12 md:py-16 lg:grid-cols-12">
+        <div data-contact-reveal className="lg:col-span-5">
+          <h2 className="kicker">Contact details</h2>
           <ul data-contact-reveal className="mt-8 space-y-3">
             <li>
               <a
@@ -101,7 +102,7 @@ export default function Contact() {
               <a
                 href={profile.resumeUrl}
                 download="Ankit_Jha_Resume.pdf"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-surface px-6 font-mono text-xs uppercase tracking-wider text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#111111] px-6 font-mono text-xs uppercase tracking-wider text-white transition-transform duration-fast hover:-translate-y-0.5"
               >
                 <FiDownload className="h-3.5 w-3.5" aria-hidden="true" />
                 Download resume

@@ -62,7 +62,7 @@ export default function Gallery({ gallery }) {
           aria-modal="true"
           aria-label={activeItem.alt}
           onClick={() => setActiveItem(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#555555]/20 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}

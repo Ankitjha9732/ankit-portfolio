@@ -139,7 +139,7 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Command palette"
       onClick={handleClose}
-      className="fixed inset-0 z-[110] flex items-start justify-center bg-bg/75 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[110] flex items-start justify-center bg-[#555555]/20 px-4 pt-[12vh] backdrop-blur-sm"
     >
       <div
         ref={dialogRef}

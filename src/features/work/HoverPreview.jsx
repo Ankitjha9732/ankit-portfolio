@@ -32,7 +32,7 @@ export default function HoverPreview({ project, visible }) {
     <div
       ref={previewRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-40 hidden w-64 rounded-md border border-border bg-surface p-4 shadow-lg transition-opacity duration-fast md:block ${
+      className={`pointer-events-none fixed left-0 top-0 z-40 hidden w-64 rounded-md border border-border bg-white p-4 shadow-lg transition-opacity duration-fast md:block ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -40,10 +40,10 @@ export default function HoverPreview({ project, visible }) {
         {project.object?.image ? (
           <img
             src={project.object.image}
-            alt={project.object.label}
+            alt={`${project.title} project preview`}
             width={220}
             height={138}
-            className="h-full w-full rounded-sm object-cover"
+            className="h-full w-full rounded-sm object-cover grayscale"
           />
         ) : (
           <div>

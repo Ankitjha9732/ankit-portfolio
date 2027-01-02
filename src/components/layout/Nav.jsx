@@ -1,164 +1,170 @@
-import { useCallback, useEffect, useRef } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import { FiCommand, FiSend } from 'react-icons/fi'
-import { gsap, MOTION_EASE } from '../../lib/gsap'
-import { useReducedMotion } from '../../hooks/useResponsive'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { FiCommand } from 'react-icons/fi'
 import { usePalette } from '../../hooks/usePalette'
-import Magnetic from '../shared/Magnetic'
-import ThemeToggle from '../shared/ThemeToggle'
+import { profile } from '../../data/profile'
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home' },
+const LINKS = [
   { to: '/work', label: 'Work' },
   { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
 
-function isNavActive(to, pathname) {
-  if (to === '/') return pathname === '/'
-  if (to === '/work') return pathname === '/work' || pathname.startsWith('/work/')
-  return pathname === to
-}
-
 export default function Nav() {
-  const { pathname } = useLocation()
   const { isOpen, openPalette } = usePalette()
-  const reduced = useReducedMotion()
-
-  const navListRef = useRef(null)
-  const indicatorRef = useRef(null)
-  const linkRefs = useRef({})
-  const hasMountedRef = useRef(false)
-
-  const moveIndicatorTo = useCallback(
-    (targetEl, immediate = false) => {
-      const indicator = indicatorRef.current
-      const list = navListRef.current
-      if (!indicator || !list) return
-
-      if (!targetEl) {
-        gsap.to(indicator, {
-          opacity: 0,
-          duration: reduced || immediate ? 0 : 0.2,
-          ease: MOTION_EASE.out,
-        })
-        return
-      }
-
-      const listRect = list.getBoundingClientRect()
-      const elRect = targetEl.getBoundingClientRect()
-      const x = elRect.left - listRect.left
-      const width = elRect.width
-
-      if (reduced || immediate) {
-        gsap.set(indicator, { x, width, opacity: 1 })
-        return
-      }
-
-      gsap.to(indicator, {
-        x,
-        width,
-        opacity: 1,
-        duration: 0.45,
-        ease: MOTION_EASE.out,
-      })
-    },
-    [reduced],
-  )
-
-  const getActiveLinkEl = useCallback(() => {
-    const activeRoute = NAV_LINKS.find((item) => isNavActive(item.to, pathname))
-    return activeRoute ? linkRefs.current[activeRoute.to] : null
-  }, [pathname])
+  const navRef = useRef(null)
+  const menuButtonRef = useRef(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const immediate = !hasMountedRef.current
-    hasMountedRef.current = true
+    if (!mobileMenuOpen) return
 
-    const raf = requestAnimationFrame(() => {
-      moveIndicatorTo(getActiveLinkEl(), immediate)
-    })
-    let cancelled = false
-    document.fonts?.ready?.then(() => {
-      if (!cancelled) moveIndicatorTo(getActiveLinkEl(), true)
-    })
-    const onResize = () => moveIndicatorTo(getActiveLinkEl(), true)
-    window.addEventListener('resize', onResize)
+    const handlePointerDown = (event) => {
+      if (!navRef.current?.contains(event.target)) {
+        setMobileMenuOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      cancelled = true
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', onResize)
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [getActiveLinkEl, moveIndicatorTo])
+  }, [mobileMenuOpen])
+
+  const closeMenu = () => setMobileMenuOpen(false)
+  const openCommandPalette = () => {
+    closeMenu()
+    openPalette()
+  }
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 pb-[env(safe-area-inset-bottom)] sm:bottom-6 sm:px-6">
+    <header
+      ref={navRef}
+      className="fixed inset-x-0 top-0 z-[70]"
+    >
       <nav
         aria-label="Primary"
-        className="pointer-events-auto inline-flex max-w-full items-center gap-1 rounded-full border border-border bg-surface/95 p-1.5 shadow-lg backdrop-blur-md"
+        className="relative mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[88px] lg:px-12 xl:px-16"
       >
-        <div ref={navListRef} className="relative flex items-center gap-0.5 sm:gap-1">
-          <span
-            ref={indicatorRef}
-            aria-hidden="true"
-            style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-text shadow-sm"
-          />
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="inline-flex min-h-11 shrink-0 items-center font-display text-sm font-bold tracking-tight text-[#111111] sm:text-lg"
+          aria-label={`${profile.name} home`}
+        >
+          {profile.name}
+        </Link>
 
-          {NAV_LINKS.map((item) => {
-            const active = isNavActive(item.to, pathname)
-            return (
-              <Magnetic key={item.to} strength={0.14}>
-                <NavLink
-                  ref={(el) => {
-                    linkRefs.current[item.to] = el
-                  }}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={`relative z-10 inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-medium tracking-tight transition-colors duration-fast sm:px-4 sm:text-sm ${
-                    active ? 'text-bg' : 'text-muted hover:bg-surface-2 hover:text-text'
-                  }`}
-                >
-                  {item.label}
-                </NavLink>
-              </Magnetic>
-            )
-          })}
-        </div>
-
-        <span aria-hidden="true" className="mx-0.5 h-5 w-px shrink-0 bg-border sm:mx-1" />
-
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          <Magnetic strength={0.16}>
+        <div className="hidden items-center gap-7 md:flex">
+          {LINKS.map(({ to, label }) => (
             <NavLink
-              to="/contact"
-              aria-label="Contact"
+              key={to}
+              to={to}
               className={({ isActive }) =>
-                `inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-accent px-3 text-xs font-medium text-surface transition-all duration-fast hover:opacity-90 sm:px-4 sm:text-sm ${
-                  isActive ? 'ring-2 ring-accent/40 ring-offset-2 ring-offset-surface' : ''
+                `inline-flex min-h-11 items-center text-sm font-medium transition-colors duration-fast hover:text-[#111111] ${
+                  isActive ? 'text-[#111111]' : 'text-[#555555]'
                 }`
               }
             >
-              <FiSend className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Contact</span>
+              {label}
             </NavLink>
-          </Magnetic>
+          ))}
+        </div>
 
-          <Magnetic strength={0.16}>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-expanded={isOpen}
+            aria-label="Open command palette"
+            title="Command palette (K or Ctrl+K)"
+            className="hidden min-h-11 min-w-11 items-center justify-center rounded-full text-[#555555] transition-colors hover:bg-black/5 hover:text-[#111111] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] md:inline-flex"
+          >
+            <FiCommand className="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-11 shrink-0 items-center justify-center rounded-full bg-[#111111] px-5 text-sm font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5 md:inline-flex"
+          >
+            View Resume
+          </a>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-primary-menu"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] md:hidden"
+          >
+            <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
+            <span className="flex w-5 flex-col gap-[5px]" aria-hidden="true">
+              <span className={`h-0.5 w-full rounded-full bg-current transition-transform duration-200 motion-reduce:transition-none ${mobileMenuOpen ? 'translate-y-[7px] rotate-45' : ''}`} />
+              <span className={`h-0.5 w-full rounded-full bg-current transition-opacity duration-200 motion-reduce:transition-none ${mobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span className={`h-0.5 w-full rounded-full bg-current transition-transform duration-200 motion-reduce:transition-none ${mobileMenuOpen ? '-translate-y-[7px] -rotate-45' : ''}`} />
+            </span>
+          </button>
+        </div>
+
+        <div
+          id="mobile-primary-menu"
+          aria-hidden={!mobileMenuOpen}
+          inert={!mobileMenuOpen}
+          className={`absolute right-5 top-full z-40 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-2xl border border-border bg-white/90 p-3 shadow-lg backdrop-blur-xl transition-all duration-200 ease-out motion-reduce:transition-none sm:right-8 md:hidden ${
+            mobileMenuOpen
+              ? 'visible translate-y-0 opacity-100'
+              : 'invisible -translate-y-2 opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className="flex flex-col gap-1">
+            {LINKS.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `inline-flex min-h-12 items-center rounded-xl px-4 text-sm font-medium transition-colors hover:bg-black/5 ${
+                    isActive ? 'text-[#111111]' : 'text-[#555555]'
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="mt-1 inline-flex min-h-12 items-center justify-center rounded-xl bg-[#111111] px-4 text-sm font-semibold text-white transition-transform duration-fast hover:-translate-y-0.5"
+            >
+              View Resume
+            </a>
+
             <button
               type="button"
-              onClick={openPalette}
-              aria-expanded={isOpen}
-              aria-label="Open command palette"
-              title="Command palette (K or Ctrl+K)"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-xs text-muted transition-colors duration-fast hover:bg-surface-2 hover:text-text sm:px-3"
+              onClick={openCommandPalette}
+              className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-medium text-[#555555] transition-colors hover:bg-black/5 hover:text-[#111111]"
             >
-              <FiCommand className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">K</span>
+              <FiCommand className="h-4 w-4" aria-hidden="true" />
+              Command palette
             </button>
-          </Magnetic>
-
-          <ThemeToggle className="border-0 bg-transparent hover:bg-surface-2" />
+          </div>
         </div>
       </nav>
     </header>

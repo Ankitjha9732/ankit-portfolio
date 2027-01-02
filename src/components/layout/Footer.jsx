@@ -35,7 +35,7 @@ export default function Footer() {
   }, [reduced])
 
   return (
-    <footer ref={footerRef} className="border-t border-border bg-bg pt-12 pb-28 sm:pb-32">
+    <footer ref={footerRef} className="border-t border-border bg-[#E5E5E5] py-12">
       <div className="container-port flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-base font-bold text-text">Ankit Jha</p>

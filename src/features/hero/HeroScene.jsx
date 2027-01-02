@@ -1,26 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useTheme } from '../../hooks/useTheme'
 import { useReducedMotion } from '../../hooks/useResponsive'
 
 function readSceneColors() {
   if (typeof window === 'undefined') {
     return {
-      accent: 'rgb(124, 140, 255)',
-      surface: 'rgb(23, 23, 26)',
-      surface2: 'rgb(31, 31, 36)',
-      text: 'rgb(242, 241, 238)',
-      bg: 'rgb(14, 14, 16)',
+      accent: 'rgb(17, 17, 17)',
+      surface: 'rgb(255, 255, 255)',
+      surface2: 'rgb(245, 245, 245)',
+      text: 'rgb(17, 17, 17)',
+      bg: 'rgb(245, 245, 245)',
     }
   }
   const styles = getComputedStyle(document.documentElement)
   return {
-    accent: styles.getPropertyValue('--accent').trim() || 'rgb(124, 140, 255)',
-    surface: styles.getPropertyValue('--surface').trim() || 'rgb(23, 23, 26)',
-    surface2: styles.getPropertyValue('--surface-2').trim() || 'rgb(31, 31, 36)',
-    text: styles.getPropertyValue('--text').trim() || 'rgb(242, 241, 238)',
-    bg: styles.getPropertyValue('--bg').trim() || 'rgb(14, 14, 16)',
+    accent: styles.getPropertyValue('--accent').trim() || 'rgb(17, 17, 17)',
+    surface: styles.getPropertyValue('--surface').trim() || 'rgb(255, 255, 255)',
+    surface2: styles.getPropertyValue('--surface-2').trim() || 'rgb(245, 245, 245)',
+    text: styles.getPropertyValue('--text').trim() || 'rgb(17, 17, 17)',
+    bg: styles.getPropertyValue('--bg').trim() || 'rgb(245, 245, 245)',
   }
 }
 
@@ -32,7 +31,6 @@ function DeskObject({
   subscribeScroll,
   active,
   reduced,
-  isDark,
   colors,
 }) {
   const groupRef = useRef(null)
@@ -44,12 +42,8 @@ function DeskObject({
 
     const accentColor = new THREE.Color(colors.accent)
     const surfaceColor = new THREE.Color(colors.surface2)
-    const textColor = new THREE.Color(colors.text)
 
-    // Satin indigo-slate finish in dark mode; soft pearl-indigo in light mode
-    const bodyColor = isDark
-      ? surfaceColor.clone().lerp(accentColor, 0.42).lerp(textColor, 0.14)
-      : surfaceColor.clone().lerp(accentColor, 0.28)
+    const bodyColor = surfaceColor.clone().lerp(accentColor, 0.28)
 
     const sMat = new THREE.MeshPhysicalMaterial({
       color: bodyColor,
@@ -59,7 +53,7 @@ function DeskObject({
       clearcoatRoughness: 0.16,
       reflectivity: 0.85,
       emissive: accentColor,
-      emissiveIntensity: isDark ? 0.08 : 0.04,
+      emissiveIntensity: 0.04,
     })
 
     const cMat = new THREE.MeshStandardMaterial({
@@ -67,7 +61,7 @@ function DeskObject({
       roughness: 0.2,
       metalness: 0.45,
       emissive: accentColor,
-      emissiveIntensity: isDark ? 0.22 : 0.12,
+      emissiveIntensity: 0.12,
     })
 
     return {
@@ -76,7 +70,7 @@ function DeskObject({
       shellMat: sMat,
       coreMat: cMat,
     }
-  }, [colors.accent, colors.surface2, colors.text, isDark])
+  }, [colors.accent, colors.surface2])
 
   useEffect(() => {
     return () => {
@@ -147,24 +141,10 @@ export default function HeroScene({
   scrollProgressRef,
   subscribeScroll,
 }) {
-  const { theme } = useTheme()
   const reduced = useReducedMotion()
   const containerRef = useRef(null)
   const [inView, setInView] = useState(true)
-  const [colors, setColors] = useState(() => readSceneColors())
-  const isDark = theme === 'dark'
-
-  useEffect(() => {
-    const syncColors = () => setColors(readSceneColors())
-    syncColors()
-    const observer = new MutationObserver(syncColors)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    })
-    return () => observer.disconnect()
-  }, [theme])
-
+  const [colors] = useState(() => readSceneColors())
   useEffect(() => {
     const el = containerRef.current
     if (!el || typeof IntersectionObserver === 'undefined') return
@@ -191,8 +171,8 @@ export default function HeroScene({
         camera={{ position: [0, 0, 4.9], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <hemisphereLight args={[colors.text, colors.bg, isDark ? 0.9 : 1.15]} />
-        <directionalLight position={[4, 5, 5]} intensity={isDark ? 1.8 : 1.6} color={colors.text} />
+        <hemisphereLight args={[colors.text, colors.bg, 1.15]} />
+        <directionalLight position={[4, 5, 5]} intensity={1.6} color={colors.text} />
         <directionalLight position={[-4, -2, 3]} intensity={1.1} color={colors.accent} />
         <directionalLight position={[0, -4, -3]} intensity={0.6} color={colors.accent} />
         <DeskObject
@@ -202,7 +182,6 @@ export default function HeroScene({
           subscribeScroll={subscribeScroll}
           active={inView}
           reduced={reduced}
-          isDark={isDark}
           colors={colors}
         />
       </Canvas>

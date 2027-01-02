@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useReducedMotion } from '../../../hooks/useResponsive'
-import { useTheme } from '../../../hooks/useTheme'
 
 const DotGrid = lazy(() => import('./DotGrid'))
 
@@ -48,11 +47,11 @@ function cssColorToHex(value) {
 
 function readThemeHexColors() {
   if (typeof window === 'undefined') {
-    return { baseColor: '#a3a3ad', activeColor: '#7c8cff' }
+    return { baseColor: '#555555', activeColor: '#111111' }
   }
   const styles = getComputedStyle(document.documentElement)
-  const baseColor = cssColorToHex(styles.getPropertyValue('--text-muted')) || '#a3a3ad'
-  const activeColor = cssColorToHex(styles.getPropertyValue('--accent')) || '#7c8cff'
+  const baseColor = cssColorToHex(styles.getPropertyValue('--text-muted')) || '#555555'
+  const activeColor = cssColorToHex(styles.getPropertyValue('--accent')) || '#111111'
   return { baseColor, activeColor }
 }
 
@@ -80,11 +79,10 @@ function StaticDotFallback({ isDesktop }) {
 }
 
 export default function DotGridBackground({ subscribePointer }) {
-  const { theme } = useTheme()
   const reduced = useReducedMotion()
   const [webgl2] = useState(() => hasWebGL2())
   const [desktopPointer, setDesktopPointer] = useState(() => getIsDesktopPointer())
-  const [colors, setColors] = useState(() => readThemeHexColors())
+  const [colors] = useState(() => readThemeHexColors())
   const [shouldIntro] = useState(() => {
     try {
       return sessionStorage.getItem(INTRO_SESSION_KEY) !== '1'
@@ -103,17 +101,6 @@ export default function DotGridBackground({ subscribePointer }) {
       mq.removeEventListener('change', updateViewport)
     }
   }, [])
-
-  useEffect(() => {
-    const syncColors = () => setColors(readThemeHexColors())
-    syncColors()
-    const observer = new MutationObserver(syncColors)
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    })
-    return () => observer.disconnect()
-  }, [theme])
 
   const useLiveGrid = webgl2 && desktopPointer && !reduced
 
@@ -150,7 +137,7 @@ export default function DotGridBackground({ subscribePointer }) {
             shockStrength={3}
             fade={0.75}
             glow={0.35}
-            opacity={theme === 'dark' ? 0.18 : 0.16}
+            opacity={0.16}
             intro={shouldIntro}
             mouseInteraction={true}
             clickShock={true}

@@ -82,7 +82,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-md border border-border bg-surface p-6 md:p-8">
+    <form onSubmit={handleSubmit} noValidate className="space-y-5 rounded-md border border-border bg-white p-6 md:p-8">
       <div>
         <label htmlFor="contact-name" className="block font-mono text-xs uppercase tracking-wider text-text">
           Name
@@ -97,7 +97,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? 'contact-name-error' : undefined}
           placeholder="Your name"
-          className="mt-2 min-h-[44px] w-full rounded-sm border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
+          className="mt-2 min-h-[44px] w-full rounded-sm border border-border bg-white px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
         />
         {errors.name && (
           <p id="contact-name-error" className="mt-1.5 font-mono text-xs text-accent">
@@ -120,7 +120,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'contact-email-error' : undefined}
           placeholder="you@example.com"
-          className="mt-2 min-h-[44px] w-full rounded-sm border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
+          className="mt-2 min-h-[44px] w-full rounded-sm border border-border bg-white px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
         />
         {errors.email && (
           <p id="contact-email-error" className="mt-1.5 font-mono text-xs text-accent">
@@ -142,7 +142,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           placeholder="Tell me about the role or project..."
-          className="mt-2 w-full rounded-sm border border-border bg-bg px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
+          className="mt-2 w-full rounded-sm border border-border bg-white px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-accent focus:outline-none"
         />
         {errors.message && (
           <p id="contact-message-error" className="mt-1.5 font-mono text-xs text-accent">

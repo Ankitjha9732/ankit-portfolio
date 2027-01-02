@@ -48,6 +48,7 @@ export default function Home() {
           const positioningItems = el.querySelectorAll('[data-hero-positioning] [data-split-item]')
           const actions = el.querySelector('[data-hero-actions]')
           const visual = el.querySelector('[data-hero-visual]')
+          const heroTexts = el.querySelector('[data-hero-texts]')
 
           if (layers.length) {
             tl.from(
@@ -107,6 +108,17 @@ export default function Home() {
               { opacity: 0, y: 20, scale: 0.96, duration: 0.75, clearProps: 'transform,opacity' },
               0.22,
             )
+          }
+
+          if (heroTexts) {
+            gsap.to(heroTexts, {
+              y: -5,
+              duration: 3.5,
+              ease: 'sine.inOut',
+              repeat: -1,
+              yoyo: true,
+              delay: 1.25,
+            })
           }
 
           const workCards = page.querySelectorAll('[data-home-work-card]')
@@ -185,7 +197,7 @@ export default function Home() {
             />
           </div>
 
-          <div className="relative z-20 px-5 pb-10 pt-[calc(40svh+88px)] sm:px-8 sm:pt-[calc(43svh+88px)] lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:items-start lg:gap-12 lg:px-12 lg:pb-12 lg:pt-28 xl:px-16">
+          <div data-hero-texts className="relative z-20 px-5 pb-10 pt-[calc(40svh+88px)] sm:px-8 sm:pt-[calc(43svh+88px)] lg:absolute lg:inset-0 lg:grid lg:grid-cols-2 lg:items-start lg:gap-12 lg:px-12 lg:pb-12 lg:pt-28 xl:px-16">
             <div className="mx-auto max-w-[460px] text-center sm:mx-0 sm:text-left lg:max-w-[29vw] lg:self-center lg:translate-x-[clamp(4.25rem,calc(30vw_-_14.875rem),10.25rem)] 2xl:translate-x-[calc(13.125vw_-_25px)]">
               <SplitReveal
                 as="h1"
